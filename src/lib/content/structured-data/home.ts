@@ -129,13 +129,13 @@ const homeStructuredData = {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Tuesday", "Thursday"],
           opens: "10:00",
-          closes: "17:00",
+          closes: "17:30",
         },
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: "Wednesday",
           opens: "10:00",
-          closes: "18:00",
+          closes: "18:30",
         },
         {
           "@type": "OpeningHoursSpecification",

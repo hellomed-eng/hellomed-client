@@ -1,5 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { clinicLocations } from "@/lib/content/clinic-locations";
+
+// Static hours summary for the footer. Keep in sync with the locations API
+// (admin "Change hours" page) and each Google Business Profile — search
+// engines and AI tools read this text on every page.
+const footerHours: Record<string, string> = {
+  "central-campus":
+    "Mon-Tue 9am-6:30pm, Wed 8:30am-6:30pm, Thu 9am-2pm, Fri 10am-2pm, Sun 11am-4pm. Closed Saturday.",
+  "north-campus":
+    "Mon, Wed, Fri 9am-6pm walk-in. Tue, Thu, Sat immigration exams by appointment. Closed Sunday.",
+  meijer:
+    "Tue 10am-5:30pm, Wed 10am-6:30pm, Thu 10am-5:30pm, Fri 3-6:30pm, Sat 10am-4pm. Closed Monday & Sunday.",
+};
 
 export default function Footer() {
   return (
@@ -125,6 +138,38 @@ export default function Footer() {
                 </svg>
               </a> */}
             </div>
+          </div>
+        </div>
+        <div className="mt-10 border-t border-gray-800 pt-8">
+          <h3 className="text-lg font-semibold">Our Locations</h3>
+          <div className="mt-4 grid gap-6 md:grid-cols-3">
+            {clinicLocations.map((clinic) => (
+              <div key={clinic.slug}>
+                <Link
+                  href={`/locations/${clinic.slug}`}
+                  className="font-semibold hover:text-white"
+                >
+                  {clinic.name}
+                </Link>
+                <p className="mt-1 text-gray-400">
+                  {clinic.streetAddress}
+                  {clinic.addressLine2 ? `, ${clinic.addressLine2}` : ""}
+                  <br />
+                  Ann Arbor, MI {clinic.postalCode}
+                </p>
+                <p className="mt-1">
+                  <a
+                    href={`tel:${clinic.phoneE164}`}
+                    className="text-gray-400 hover:text-white"
+                  >
+                    {clinic.phoneDisplay}
+                  </a>
+                </p>
+                <p className="mt-1 text-sm text-gray-400">
+                  {footerHours[clinic.slug]}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div className="text-center mt-8">
