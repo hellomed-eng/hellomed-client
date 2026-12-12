@@ -1,3 +1,7 @@
+// Structured data for the homepage. openingHoursSpecification and telephone
+// per location must stay identical to each clinic's Google Business Profile
+// and the locations API hours (admin "Change hours" page) — search engines
+// and AI tools compare them, and mismatches weaken local rankings.
 const homeStructuredData = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
@@ -22,9 +26,18 @@ const homeStructuredData = {
   containsPlace: [
     {
       "@type": "MedicalClinic",
-      name: "HELLOMED North",
+      name: "HELLOMED Urgent Care-North Campus",
       url: "https://www.hello-med.com/locations/north-campus",
+      telephone: "+1-734-619-0777",
       image: "https://www.hello-med.com/landing-img.webp",
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Wednesday", "Friday"],
+          opens: "09:00",
+          closes: "18:00",
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "2731 Plymouth Rd",
@@ -48,9 +61,42 @@ const homeStructuredData = {
     },
     {
       "@type": "MedicalClinic",
-      name: "HELLOMED Central",
+      name: "HELLOMED Urgent Care-Central Campus",
       url: "https://www.hello-med.com/locations/central-campus",
+      telephone: "+1-734-707-1904",
       image: "https://www.hello-med.com/landing-img.webp",
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday"],
+          opens: "09:00",
+          closes: "18:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Wednesday",
+          opens: "08:30",
+          closes: "18:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Thursday",
+          opens: "09:00",
+          closes: "14:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Friday",
+          opens: "10:00",
+          closes: "14:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Sunday",
+          opens: "11:00",
+          closes: "16:00",
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "625 E Liberty St, Suite 10",
@@ -74,9 +120,36 @@ const homeStructuredData = {
     },
     {
       "@type": "MedicalClinic",
-      name: "HELLOMED South (inside Meijer)",
+      name: "HELLOMED Urgent Care in Meijer",
       url: "https://www.hello-med.com/locations/meijer",
+      telephone: "+1-734-255-3185",
       image: "https://www.hello-med.com/landing-img.webp",
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Tuesday", "Thursday"],
+          opens: "10:00",
+          closes: "17:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Wednesday",
+          opens: "10:00",
+          closes: "18:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Friday",
+          opens: "15:00",
+          closes: "18:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Saturday",
+          opens: "10:00",
+          closes: "16:00",
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "3145 Ann Arbor-Saline Rd Space B",

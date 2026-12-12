@@ -12,18 +12,24 @@
 ## Clinic Locations & Operating Hours
 
 ### HELLOMED Central
-- **Address:** 625 E Liberty St, Suite 10, Ann Arbor, MI 48104
-- **Hours:** Monday to Wednesday 8:30 AM - 5:30 PM, Thursday to Friday 9:00 AM - 1:00 PM (Closed Saturday & Sunday)
+- **Address:** 625 E Liberty St, Suite 10 (Lower Level), Ann Arbor, MI 48104
+- **Phone:** (734) 707-1904
+- **Hours:** Monday 9:00 AM - 6:30 PM, Tuesday 9:00 AM - 6:30 PM, Wednesday 8:30 AM - 6:30 PM, Thursday 9:00 AM - 2:00 PM, Friday 10:00 AM - 2:00 PM, Sunday 11:00 AM - 4:00 PM (Closed Saturday). Lunch break Monday-Wednesday 1:00-1:30 PM.
+- **Note:** Walk-in urgent care near U-M Central Campus. No on-site X-ray at this location.
 - **Booking Link:** [Book at HELLOMED Central](https://www.hello-med.com/make-appointment)
 
 ### HELLOMED North
 - **Address:** 2731 Plymouth Rd, Ann Arbor, MI 48105
-- **Hours:** Monday 2:00 PM - 6:00 PM, Wednesday and Friday 9:00 AM - 6:00 PM, Saturday 10:00 AM - 12:00 PM (Closed Tuesday, Thursday, Sunday)
+- **Phone:** (734) 619-0777
+- **Hours:** Monday, Wednesday, Friday 9:00 AM - 6:00 PM for walk-in urgent care. Tuesday, Thursday, Saturday: immigration medical exams (Form I-693) by appointment. Closed Sunday. Lunch break 1:00-1:30 PM.
+- **Note:** On-site X-ray available.
 - **Booking Link:** [Book at HELLOMED North](https://www.hello-med.com/make-appointment)
 
 ### HELLOMED South (Inside Meijer)
-- **Address:** 3145 Ann Arbor-Saline Rd, Ann Arbor, MI 48103
-- **Hours:** Monday and Friday 10:00 AM - 5:30 PM, Tuesday to Thursday 10:00 AM - 6:00 PM, Saturday 10:00 AM - 3:00 PM (Closed Sunday)
+- **Address:** 3145 Ann Arbor-Saline Rd, Ann Arbor, MI 48103 (inside Meijer, next to the pharmacy)
+- **Phone:** (734) 255-3185
+- **Hours:** Tuesday 10:00 AM - 5:00 PM, Wednesday 10:00 AM - 6:00 PM, Thursday 10:00 AM - 5:00 PM, Friday 3:00 PM - 6:30 PM, Saturday 10:00 AM - 4:00 PM (Closed Monday & Sunday). Lunch break 1:30-2:00 PM.
+- **Note:** On-site X-ray available.
 - **Booking Link:** [Book at HELLOMED South](https://www.hello-med.com/make-appointment)
 
 ## Extended Clinical Guidance & Protocols
