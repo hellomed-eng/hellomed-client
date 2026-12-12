@@ -155,8 +155,8 @@ export const clinicLocations: ClinicLocation[] = [
       "Our Plymouth Rd clinic near U-M North Campus has free on-site parking, on-site X-ray and EKG, and walk-in care for illnesses, injuries and physicals.",
     streetAddress: "2731 Plymouth Rd",
     postalCode: "48105",
-    phoneDisplay: "(734) 210-1122",
-    phoneE164: "+17342101122",
+    phoneDisplay: "(734) 619-0777",
+    phoneE164: "+17346190777",
     lat: 42.3036726,
     lng: -83.7063491,
     mapUrl:
