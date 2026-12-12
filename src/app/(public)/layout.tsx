@@ -1,5 +1,6 @@
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import PublicLayoutShell from "@/ui/public-layout-shell";
+import Footer from "@/ui/footer";
 
 export default function PublicLayout({
   children,
@@ -9,7 +10,7 @@ export default function PublicLayout({
   return (
     <>
       <GoogleAnalytics />
-      <PublicLayoutShell>{children}</PublicLayoutShell>
+      <PublicLayoutShell footer={<Footer />}>{children}</PublicLayoutShell>
     </>
   );
 }

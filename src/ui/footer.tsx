@@ -1,20 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { clinicLocations } from "@/lib/content/clinic-locations";
+import {
+  fetchLocations,
+  footerHoursSummary,
+  matchLocation,
+} from "@/lib/hours";
 
-// Static hours summary for the footer. Keep in sync with the locations API
-// (admin "Change hours" page) and each Google Business Profile — search
-// engines and AI tools read this text on every page.
-const footerHours: Record<string, string> = {
-  "central-campus":
-    "Mon-Tue 9am-6:30pm, Wed 8:30am-6:30pm, Thu 9am-2pm, Fri 10am-2pm, Sun 11am-4pm. Closed Saturday.",
-  "north-campus":
-    "Mon, Wed, Fri 9am-6pm walk-in. Tue, Thu, Sat immigration exams by appointment. Closed Sunday.",
-  meijer:
-    "Tue 10am-5:30pm, Wed 10am-6:30pm, Thu 10am-5:30pm, Fri 3-6:30pm, Sat 10am-4pm. Closed Monday & Sunday.",
-};
-
-export default function Footer() {
+// Server component: hours come from the locations API (admin "Change hours"
+// page) via @/lib/hours, so the footer stays current without a deploy.
+// Rendered by server layouts; client components receive it as a prop.
+export default async function Footer() {
+  const locations = await fetchLocations();
   return (
     <footer className="bg-hmblack text-white py-10">
       <div className="container mx-auto px-4">
@@ -166,7 +163,13 @@ export default function Footer() {
                   </a>
                 </p>
                 <p className="mt-1 text-sm text-gray-400">
-                  {footerHours[clinic.slug]}
+                  {(() => {
+                    const location = matchLocation(
+                      locations,
+                      clinic.hoursMatch
+                    );
+                    return location ? footerHoursSummary(location) : null;
+                  })()}
                 </p>
               </div>
             ))}

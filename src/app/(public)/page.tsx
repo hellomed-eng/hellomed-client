@@ -6,7 +6,7 @@ import HoursTable from "@/ui/hours-table";
 import LocationsSection from "@/ui/locations-section";
 import Carousel from "@/ui/landing-page/carousel";
 import ReviewsGrid from "@/ui/reviews-grid";
-import homeStructuredData from "@/lib/content/structured-data/home";
+import { buildHomeStructuredData } from "@/lib/content/structured-data/home";
 import { homeFaqStructuredData } from "@/lib/content/structured-data/home-faq";
 import HomeFaqSection from "@/ui/landing-page/home-faq-section";
 
@@ -55,7 +55,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const homeStructuredData = await buildHomeStructuredData();
   return (
     <main className={styles.main}> 
       <script 
