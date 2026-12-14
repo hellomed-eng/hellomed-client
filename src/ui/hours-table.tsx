@@ -8,10 +8,22 @@ import { LocationInfo } from "@/lib/types/locations";
 import { isAfter, isBefore, differenceInDays } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 import { formatDate } from "@/lib/features/utils";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
-export default function HoursTable() {
-  const [locations, setLocations] = useState<LocationInfo[]>([]);
+interface HoursTableProps {
+  /**
+   * Hours fetched on the server (locations API) so the full week is in the
+   * initial HTML for crawlers/AI fetchers. The client still refreshes from
+   * the API on mount for same-day changes and holiday state.
+   */
+  initialLocations?: LocationInfo[];
+}
+
+export default function HoursTable({
+  initialLocations = [],
+}: HoursTableProps) {
+  const [locations, setLocations] =
+    useState<LocationInfo[]>(initialLocations);
   const [expandedLocation, setExpandedLocation] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -91,17 +103,20 @@ export default function HoursTable() {
               {expandedLocation === code ? <ChevronUp /> : <ChevronDown />}
             </button>
 
-            {/* Expanded content */}
-            <AnimatePresence initial={false}>
-              {expandedLocation === code && (
-                <motion.div
-                  key={code}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden bg-transparent"
-                >
+            {/* Expanded content. Always rendered (collapsed to height 0)
+                so hours are present in the server-rendered HTML. */}
+            <motion.div
+              key={code}
+              initial={false}
+              animate={
+                expandedLocation === code
+                  ? { height: "auto", opacity: 1 }
+                  : { height: 0, opacity: 0 }
+              }
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden bg-transparent"
+              aria-hidden={expandedLocation !== code}
+            >
                   {!open ? (
                     <div className="text-center p-4 bg-red-100 text-red-800">
                       <p className="font-bold text-lg">Closed</p>
@@ -164,9 +179,7 @@ export default function HoursTable() {
                       )}
                     </>
                   )}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            </motion.div>
           </div>
         )
       )}

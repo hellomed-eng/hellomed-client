@@ -7,6 +7,11 @@ import LocationsSection from "@/ui/locations-section";
 import HoursTable from "@/ui/hours-table";
 import FaqSection from "@/ui/urgent-care/faq-section";
 import { urgentCareFaqStructuredData } from "@/lib/content/structured-data/urgent-care-faq";
+import { fetchLocations } from "@/lib/hours";
+
+// Hours come from the locations API (admin "Change hours" page); revalidate
+// hourly so the server-rendered hours stay current without a deploy.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Urgent Care in Ann Arbor, MI | HELLOMED",
@@ -18,7 +23,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function UrgentHome() {
+export default async function UrgentHome() {
+  // Fetched on the server so clinic hours are in the initial HTML for
+  // crawlers/AI fetchers; HoursTable still refreshes on mount.
+  const locations = await fetchLocations();
+
   return (
     <>
       <script
@@ -40,7 +49,7 @@ export default function UrgentHome() {
             Clinic Hours
           </strong>
           <div className="w-full px-1/12">
-            <HoursTable />
+            <HoursTable initialLocations={locations} />
           </div>
         </div>
       </section>
