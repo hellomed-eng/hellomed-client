@@ -45,6 +45,12 @@ interface ClinicHoursProps {
   hoursMatch: string[];
   phoneDisplay: string;
   phoneE164: string;
+  /**
+   * Hours fetched on the server (locations API) so the full week is in the
+   * initial HTML for crawlers/AI fetchers. The client still refreshes from
+   * the API on mount for same-day changes and holiday state.
+   */
+  initialLocation?: LocationInfo | null;
 }
 
 /**
@@ -55,10 +61,13 @@ export default function ClinicHours({
   hoursMatch,
   phoneDisplay,
   phoneE164,
+  initialLocation = null,
 }: ClinicHoursProps) {
-  const [location, setLocation] = useState<LocationInfo | null>(null);
+  const [location, setLocation] = useState<LocationInfo | null>(
+    initialLocation
+  );
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
-    "loading"
+    initialLocation ? "ready" : "loading"
   );
 
   const matchKey = hoursMatch.join(",");
@@ -69,11 +78,15 @@ export default function ClinicHours({
       .then((locations) => {
         if (cancelled) return;
         const match = findLocation(locations, matchKey.split(","));
-        setLocation(match ?? null);
-        setStatus(match ? "ready" : "error");
+        if (match) {
+          setLocation(match);
+          setStatus("ready");
+        } else if (!initialLocation) {
+          setStatus("error");
+        }
       })
       .catch(() => {
-        if (!cancelled) setStatus("error");
+        if (!cancelled && !initialLocation) setStatus("error");
       });
     return () => {
       cancelled = true;

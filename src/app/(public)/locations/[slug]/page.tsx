@@ -5,6 +5,12 @@ import { notFound } from "next/navigation";
 import { MapPin, Phone, CalendarCheck, Car, Languages, Star } from "lucide-react";
 import ClinicHours from "@/ui/clinic-hours";
 import {
+  fetchLocations,
+  matchLocation,
+  openingHoursSpecification,
+} from "@/lib/hours";
+import { LocationInfo } from "@/lib/types/locations";
+import {
   clinicLocations,
   clinicPageUrl,
   getClinicBySlug,
@@ -19,6 +25,9 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+// Regenerate hourly so server-rendered hours/schema follow admin edits.
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -43,7 +52,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function structuredData(clinic: ClinicLocation) {
+function structuredData(
+  clinic: ClinicLocation,
+  location: LocationInfo | undefined
+) {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
@@ -71,6 +83,9 @@ function structuredData(clinic: ClinicLocation) {
       longitude: clinic.lng,
     },
     hasMap: clinic.mapUrl,
+    ...(location
+      ? { openingHoursSpecification: openingHoursSpecification(location) }
+      : {}),
     availableLanguage: clinic.languages,
     availableService: clinic.services.map((service) => ({
       "@type": "MedicalProcedure",
@@ -102,11 +117,18 @@ export default async function ClinicLocationPage({ params }: PageProps) {
 
   const otherClinics = clinicLocations.filter((c) => c.slug !== clinic.slug);
 
+  // Server-side hours: full week in the initial HTML + schema, refreshed
+  // hourly (see revalidate above). Client component re-checks on mount.
+  const locations = await fetchLocations();
+  const location = matchLocation(locations, clinic.hoursMatch);
+
   return (
     <main className="bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(clinic)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData(clinic, location)),
+        }}
       />
 
       {/* Header */}
@@ -200,6 +222,7 @@ export default async function ClinicLocationPage({ params }: PageProps) {
               hoursMatch={clinic.hoursMatch}
               phoneDisplay={clinic.phoneDisplay}
               phoneE164={clinic.phoneE164}
+              initialLocation={location ?? null}
             />
           </div>
           <dl className="mt-6 space-y-3 text-gray-700">
