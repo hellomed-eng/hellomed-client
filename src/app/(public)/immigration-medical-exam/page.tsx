@@ -11,11 +11,17 @@ import {
   TableRow,
 } from "@/ui/external/table";
 import { Button } from "@/ui/external/button";
+import { immigrationFaq } from "@/lib/content/immigration-faq";
+import {
+  immigrationFaqStructuredData,
+  immigrationServiceStructuredData,
+} from "@/lib/content/structured-data/immigration-faq";
 
 export const metadata: Metadata = {
-  title: "Immigration Medical Exam | Civil Surgeon | Green Card Medical I-693",
+  title:
+    "Immigration Medical Exam (I-693) in Ann Arbor, MI | HELLOMED Civil Surgeon",
   description:
-    "Complete your immigration medical exam with HelloMed – including blood tests, chest X-ray, body check-up, and health assessment. USCIS-designated Civil Surgeon. Fast, affordable service.",
+    "Immigration medical exam (Form I-693) in Ann Arbor, MI by a USCIS-designated civil surgeon. $359 standard, or $259 if insurance covers lab costs — includes exam, TB/syphilis/gonorrhea tests, and sealed envelope for USCIS.",
   metadataBase: new URL("https://hello-med.com"),
   alternates: {
     canonical: "https://www.hello-med.com/immigration-medical-exam",
@@ -33,6 +39,18 @@ export const metadata: Metadata = {
 export default function ImmigrationMedicalExamPage() {
   return (
     <div className="relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(immigrationServiceStructuredData),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(immigrationFaqStructuredData),
+        }}
+      />
       <div className="w-full h-[20vh] sm:h-[30vh] md:h-[40vh] lg:h-[45vh] xl:h-[50vh] relative">
         <Image
           src="/immigration-medical-exam-uscis.jpg"
@@ -312,6 +330,32 @@ export default function ImmigrationMedicalExamPage() {
                 </TableRow>
               </TableBody>
             </Table>
+          </CardContent>
+        </Card>
+
+        <Card className="mb-8">
+          <CardHeader>
+            <h2 className="text-2xl font-bold">
+              Frequently Asked Questions
+            </h2>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {immigrationFaq.map(({ question, answer }) => (
+                <details
+                  key={question}
+                  className="border rounded-lg px-4 py-3 group"
+                >
+                  <summary className="cursor-pointer font-semibold list-none flex justify-between items-center">
+                    {question}
+                    <span className="ml-2 text-gray-400 group-open:rotate-45 transition-transform">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2 text-gray-600">{answer}</p>
+                </details>
+              ))}
+            </div>
           </CardContent>
         </Card>
       </div>

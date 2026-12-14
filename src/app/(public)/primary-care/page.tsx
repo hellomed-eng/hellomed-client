@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import PrimaryMainBackground from "@/ui/primary-care/main-background";
 import HoursTable from "@/ui/hours-table";
+import { fetchLocations } from "@/lib/hours";
 import PrimaryServicesSection from "@/ui/primary-care/services-section";
 import PlusSign from "@/ui/urgent-care/plus-sign";
 import ReviewsGrid from "@/ui/reviews-grid";
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PrimaryHome() {
+export const revalidate = 3600;
+
+export default async function PrimaryHome() {
+  const locations = await fetchLocations();
   return (
     <>
       {/* Main background image */}
@@ -32,7 +36,7 @@ export default function PrimaryHome() {
             Clinic Hours
           </strong>
           <div className="w-full px-1/12">
-            <HoursTable />
+            <HoursTable initialLocations={locations} />
           </div>
         </div>
       </section>

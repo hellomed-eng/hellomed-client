@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import styles from "./page.module.css";
 import HoursTable from "@/ui/hours-table";
+import { fetchLocations } from "@/lib/hours";
 import LocationsSection from "@/ui/locations-section";
 import Carousel from "@/ui/landing-page/carousel";
 import ReviewsGrid from "@/ui/reviews-grid";
@@ -57,6 +58,7 @@ export const metadata: Metadata = {
 
 export default async function LandingPage() {
   const homeStructuredData = await buildHomeStructuredData();
+  const locations = await fetchLocations();
   return (
     <main className={styles.main}> 
       <script 
@@ -199,7 +201,7 @@ export default async function LandingPage() {
             </p>
           </div>
           <div className={styles.hoursPanel}>
-            <HoursTable />
+            <HoursTable initialLocations={locations} />
           </div>
         </div>
       </section>
