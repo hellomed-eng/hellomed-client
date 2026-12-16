@@ -14,6 +14,11 @@ export interface ClinicService {
   href?: string;
 }
 
+export interface ClinicFaq {
+  question: string;
+  answer: string;
+}
+
 export interface ClinicLocation {
   slug: string;
   name: string;
@@ -36,6 +41,7 @@ export interface ClinicLocation {
   hoursMatch: string[];
   highlights: string[];
   services: ClinicService[];
+  faqs: ClinicFaq[];
   languages: string[];
   parking: string;
   metaTitle: string;
@@ -131,6 +137,33 @@ export const clinicLocations: ClinicLocation[] = [
         name: "Video visits",
         detail: "Telehealth for follow-ups and minor conditions",
         href: "/urgent-care/telemedicine",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need an appointment at HELLOMED Central Campus?",
+        answer:
+          "No. Walk-ins are welcome during clinic hours, including Sundays. You can also book online if you prefer a scheduled time. The clinic is closed on Saturdays; see the hours above for the current schedule.",
+      },
+      {
+        question: "Where is the Central Campus clinic and where do I park?",
+        answer:
+          "We are at 625 E Liberty St, Suite 10 on the lower level, just off State Street in downtown Ann Arbor. Metered street parking is available on E Liberty St, with nearby parking structures as another option.",
+      },
+      {
+        question: "Does HELLOMED Central Campus offer on-site X-ray?",
+        answer:
+          "No, Central Campus does not offer on-site X-ray. X-ray is available at our North Campus clinic on Plymouth Rd and our clinic inside Meijer on Ann Arbor-Saline Rd.",
+      },
+      {
+        question: "What testing is available at Central Campus?",
+        answer:
+          "We offer rapid strep, flu, COVID-19, mono and UTI testing, confidential STD testing, stitches for minor cuts, and IV fluids during your visit.",
+      },
+      {
+        question: "What insurance does HELLOMED accept, and what if I am uninsured?",
+        answer:
+          "We accept many plans, including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare, Michigan Medicaid and University of Michigan student insurance. Coverage varies by plan, so please verify your benefits. Sick visits start at $99 for self-pay patients.",
       },
     ],
     languages: ["English", "Korean", "Spanish"],
@@ -238,6 +271,33 @@ export const clinicLocations: ClinicLocation[] = [
         href: "/urgent-care/telemedicine",
       },
     ],
+    faqs: [
+      {
+        question: "When can I walk in to HELLOMED North Campus?",
+        answer:
+          "Walk-in urgent care is available Monday, Wednesday and Friday. Tuesday, Thursday and Saturday are reserved for immigration medical exams by appointment, and the clinic is closed on Sundays. See the hours above for the current schedule.",
+      },
+      {
+        question: "Does HELLOMED North Campus offer X-ray and EKG?",
+        answer:
+          "Yes. North Campus offers on-site X-ray for problems such as sprains, possible fractures and chest symptoms, as well as on-site EKG testing.",
+      },
+      {
+        question: "Where do I park at the North Campus clinic?",
+        answer:
+          "The clinic at 2731 Plymouth Rd near U-M North Campus has a free on-site parking lot.",
+      },
+      {
+        question: "How much is an immigration medical exam (Form I-693)?",
+        answer:
+          "The exam is $359, or $259 with insurance. Immigration medical exams at North Campus are by appointment on Tuesday, Thursday and Saturday.",
+      },
+      {
+        question: "What insurance does HELLOMED accept, and what if I am uninsured?",
+        answer:
+          "We accept many plans, including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare and Michigan Medicaid. Coverage varies by plan, so please verify your benefits. Sick visits start at $99 for self-pay patients.",
+      },
+    ],
     languages: ["English", "Korean", "Mandarin"],
     parking: "Free on-site parking lot",
     metaTitle: "Urgent Care North Campus Ann Arbor | X-Ray On Site | HELLOMED",
@@ -337,6 +397,33 @@ export const clinicLocations: ClinicLocation[] = [
       {
         name: "Video visits",
         href: "/urgent-care/telemedicine",
+      },
+    ],
+    faqs: [
+      {
+        question: "Where is HELLOMED inside Meijer?",
+        answer:
+          "We are inside the Meijer at 3145 Ann Arbor-Saline Rd, next to the pharmacy. Free parking is available in the Meijer lot.",
+      },
+      {
+        question: "Is HELLOMED in Meijer open on Saturdays?",
+        answer:
+          "Yes, the Meijer clinic is open on Saturdays and closed on Mondays and Sundays. See the hours above for the current schedule. Walk-ins are welcome, and online booking is also available.",
+      },
+      {
+        question: "Does HELLOMED in Meijer offer X-ray and IV therapy?",
+        answer:
+          "Yes. This location offers on-site X-ray, IV hydration therapy, rapid strep, flu, COVID-19, mono and UTI testing, and EKG.",
+      },
+      {
+        question: "Does the Meijer clinic see children?",
+        answer:
+          "Yes. HELLOMED in Meijer provides urgent care for adults and kids, including pediatric sick visits and school and sports physicals.",
+      },
+      {
+        question: "What insurance does HELLOMED accept, and what if I am uninsured?",
+        answer:
+          "We accept many plans, including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare and Michigan Medicaid. Coverage varies by plan, so please verify your benefits. Sick visits start at $99 for self-pay patients.",
       },
     ],
     languages: ["English", "Korean"],

@@ -110,6 +110,22 @@ function structuredData(
   };
 }
 
+function faqStructuredData(clinic: ClinicLocation) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${clinicPageUrl(clinic.slug)}#faq`,
+    mainEntity: clinic.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
 export default async function ClinicLocationPage({ params }: PageProps) {
   const { slug } = await params;
   const clinic = getClinicBySlug(slug);
@@ -128,6 +144,12 @@ export default async function ClinicLocationPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData(clinic, location)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData(clinic)),
         }}
       />
 
@@ -303,6 +325,23 @@ export default async function ClinicLocationPage({ params }: PageProps) {
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      {/* Location-specific FAQs */}
+      <section className="container mx-auto px-4 py-10">
+        <h2 className="text-2xl font-bold">
+          {clinic.shortName} clinic FAQs
+        </h2>
+        <div className="mt-6 divide-y divide-gray-200 rounded-xl border border-gray-200">
+          {clinic.faqs.map((faq) => (
+            <details key={faq.question} className="group p-5">
+              <summary className="cursor-pointer font-semibold text-gray-900">
+                {faq.question}
+              </summary>
+              <p className="mt-3 text-gray-700">{faq.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
