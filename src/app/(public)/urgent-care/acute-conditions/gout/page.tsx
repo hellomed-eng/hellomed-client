@@ -13,9 +13,9 @@ export default function GOUTPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Gout",
+  title: "Gout Treatment in Ann Arbor | HELLOMED",
   description: "Gout treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical: "https://www.hello-med.com/urgent-care/acute-conditions/gout",
   },

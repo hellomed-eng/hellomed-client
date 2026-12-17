@@ -1,6 +1,7 @@
 import "@/ui/globals.css";
 import Navbar from "@/ui/navbar";
 import Footer from "@/ui/footer";
+import Breadcrumbs from "@/ui/breadcrumbs";
 
 export default function UrgentLayout({
   children,
@@ -13,7 +14,8 @@ export default function UrgentLayout({
       <Navbar theme="urgent" />
 
       {/* Main Content */}
-      <div className="mt-[67px] md:mt-[162px]">{children}</div>
+      <Breadcrumbs />
+      <div>{children}</div>
 
       {/* Footer */}
       <Footer />

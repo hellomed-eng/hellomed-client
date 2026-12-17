@@ -13,10 +13,10 @@ export default function WorkPlaceInjuriesPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Work Place Injuries",
+  title: "Work Place Injuries Treatment in Ann Arbor | HELLOMED",
   description:
     "Work place injury treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/work-place-injuries",

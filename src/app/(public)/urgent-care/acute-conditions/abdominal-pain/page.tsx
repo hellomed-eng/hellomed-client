@@ -13,9 +13,9 @@ export default function AbdominalPainPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Abdominal Pain",
+  title: "Abdominal Pain Treatment in Ann Arbor | HELLOMED",
   description: "Abdominal pain treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/abdominal-pain",

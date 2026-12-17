@@ -1,6 +1,7 @@
 import "@/ui/globals.css";
 import Navbar from "@/ui/navbar";
 import Footer from "@/ui/footer";
+import Breadcrumbs from "@/ui/breadcrumbs";
 
 export default function PrimaryLayout({
   children,
@@ -13,7 +14,8 @@ export default function PrimaryLayout({
       <Navbar theme="primary" />
 
       {/* Main Content */}
-      <div className="mt-[68px] md:mt-[162px]">{children}</div>
+      <Breadcrumbs />
+      <div>{children}</div>
 
       <Footer />
     </div>

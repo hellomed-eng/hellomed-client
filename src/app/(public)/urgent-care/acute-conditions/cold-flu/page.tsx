@@ -13,9 +13,9 @@ export default function ColdFluPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Cold & Flu",
+  title: "Cold & Flu Treatment in Ann Arbor | HELLOMED",
   description: "Cold and flu treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/cold-flu",

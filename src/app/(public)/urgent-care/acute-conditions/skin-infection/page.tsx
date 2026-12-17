@@ -13,9 +13,9 @@ export default function SkinInfectionPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Skin Infection",
+  title: "Skin Infection Treatment in Ann Arbor | HELLOMED",
   description: "Skin infection treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/skin-infection",

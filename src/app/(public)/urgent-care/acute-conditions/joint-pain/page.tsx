@@ -13,9 +13,9 @@ export default function JointPainPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Joint Pain",
+  title: "Joint Pain Treatment in Ann Arbor | HELLOMED",
   description: "Joint pain treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/joint-pain",

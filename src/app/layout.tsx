@@ -26,6 +26,16 @@ export const metadata: Metadata = {
     "urgent care clinic ann arbor",
     "urgent care ann arbor-saline rd",
   ],
+  openGraph: {
+    title: "HELLOMED Walk-In Urgent Clinic Ann Arbor",
+    description:
+      "HELLOMED is your trusted walk-in urgent care clinic in Ann Arbor. Visit us for fast, reliable medical care without an appointment.",
+    url: "https://www.hello-med.com",
+    siteName: "HELLOMED Urgent Care",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

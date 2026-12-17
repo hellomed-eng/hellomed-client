@@ -39,13 +39,17 @@ export default async function UrgentHome() {
       {/* Main background image */}
       <UrgentMainBackground />
 
+
+      {/* Services Section */}
+      <UrgentServicesSection />
+
       <section className="relative">
         {/* This invisible div is used to scroll to the hours section */}
         <div className="absolute mt-[-94px] md:mt-[-150px]" id="hours"></div>
         {/* Hours Section after image */}
         <div className="flex flex-col space-y-10 items-center pt-10">
           <PlusSign />
-          <strong className="uppercase text-center text-5xl md:text-7xl">
+          <strong className="hm-section-title">
             Clinic Hours
           </strong>
           <div className="w-full px-1/12">
@@ -54,16 +58,13 @@ export default async function UrgentHome() {
         </div>
       </section>
 
-      {/* Services Section */}
-      <UrgentServicesSection />
-
       {/* Reviews Section */}
-      <div className="grid justify-center justify-items-center pt-16 md:pt-32 gap-y-5 md:gap-y-10">
+      <div className="grid justify-center justify-items-center pt-14 md:pt-20 gap-y-5 md:gap-y-10">
         <PlusSign />
-        <strong className="uppercase text-center text-5xl md:text-7xl">
+        <strong className="hm-section-title">
           Patient Reviews
         </strong>
-        <p className="text-center text-3xl md:text-5xl lg:text-6xl text-gray-500">
+        <p className="hm-section-sub">
           Based on Real Reviews
         </p>
 
@@ -75,9 +76,9 @@ export default async function UrgentHome() {
       <FaqSection />
 
       {/* Location Section */}
-      <div className="grid justify-center justify-items-center pt-16 md:pt-32 gap-y-5 md:gap-y-10">
+      <div className="grid justify-center justify-items-center pt-14 md:pt-20 gap-y-5 md:gap-y-10">
         <PlusSign />
-        <strong className="uppercase text-center text-5xl md:text-7xl">
+        <strong className="hm-section-title">
           Locations
         </strong>
       </div>

@@ -13,10 +13,10 @@ export default function CovidPage() {
 }
 
 export const metadata: Metadata = {
-  title: "COVID-19",
+  title: "COVID-19 Treatment in Ann Arbor | HELLOMED",
   description:
     "COVID-19 testing and treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical: "https://www.hello-med.com/urgent-care/acute-conditions/covid",
   },

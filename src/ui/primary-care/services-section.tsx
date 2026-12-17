@@ -11,7 +11,7 @@ const primaryServices = [
   {
     name: "STD Testing",
     src: "/primary-service-1.jpg",
-    href: "primary-care/std-testing",
+    href: "/primary-care/std-testing",
   },
   {
     name: "Screening Test",
@@ -37,12 +37,12 @@ const primaryServices = [
 
 export default function PrimaryServicesSection() {
   return (
-    <div className="grid justify-center justify-items-center pt-16 md:pt-32 gap-y-5 md:gap-y-10">
+    <div className="grid justify-center justify-items-center pt-14 md:pt-20 gap-y-4 md:gap-y-6 bg-[#f5f5f7] pb-14">
       <PlusSign />
-      <strong className="uppercase text-center text-5xl md:text-7xl">
+      <strong className="hm-section-title">
         Services
       </strong>
-      <p className="text-center text-2xl md:text-5xl text-gray-500">
+      <p className="hm-section-sub">
         Providing Quality Healthcare
       </p>
 
@@ -52,7 +52,7 @@ export default function PrimaryServicesSection() {
           <Link
             key={name}
             href={href}
-            className="block relative rounded-lg overflow-hidden group"
+            className="block relative rounded-[20px] overflow-hidden shadow-[0_4px_24px_rgba(21,60,85,0.10)] group"
           >
             <div className="aspect-square relative">
               <Image

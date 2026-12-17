@@ -37,7 +37,7 @@ const locations = [
     lng: -83.7063491,
   },
   {
-    name: "HELLOMED Urgent Care In Meijer",
+    name: "HELLOMED Urgent Care in Meijer",
     pageUrl: "/locations/meijer",
     imageUrl: "/meijer's-location.png",
     mapUrl:
@@ -88,7 +88,7 @@ export default function LocationsSection({
                   href={location.appointmentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 border border-transparent rounded-lg bg-hmblue text-white hover:bg-opacity-90 hover:scale-105 transition-all duration-200 ease-in-out"
+                  className="px-3 py-2 border border-transparent rounded-full bg-hmred font-semibold text-white hover:bg-opacity-90 hover:scale-105 transition-all duration-200 ease-in-out"
                 >
                   Book Appointment
                 </Link>

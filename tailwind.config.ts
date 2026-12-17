@@ -13,7 +13,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        avenirNext: ["AvenirNext", "sans-serif"],
+        avenirNext: ["-apple-system","BlinkMacSystemFont","SF Pro Text","SF Pro Display","Helvetica Neue","Helvetica","Arial","sans-serif"],
+        display: ["-apple-system","BlinkMacSystemFont","SF Pro Display","SF Pro Text","Helvetica Neue","Helvetica","Arial","sans-serif"],
       },
       spacing: {
         "1/2": "50%",
@@ -51,7 +52,7 @@ const config: Config = {
         },
         hmblack: "#231f20",
         hmpink: "#f1f2f2",
-        hmred: "#ac1e23",
+        hmred: "#AD1F23",
         hmblue: "#153c55",
         hmgray: "#9d9d9d",
         background: "hsl(var(--background))",

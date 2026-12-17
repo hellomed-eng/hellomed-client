@@ -13,9 +13,9 @@ export default function ColdFluPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Ear Infection",
+  title: "Ear Infection Treatment in Ann Arbor | HELLOMED",
   description: "Ear infection treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/ear-infection",

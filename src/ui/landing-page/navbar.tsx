@@ -9,13 +9,14 @@ export default function LandingNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const primaryLink = {
     href: "/make-appointment",
-    label: "Make an appointment now",
+    label: "Walk-in or Book Online",
   };
   const navLinks = [
     { href: "/locations", label: "Locations" },
     { href: "/urgent-care", label: "Urgent Care" },
     { href: "/primary-care", label: "Primary Care" },
     { href: "/immigration-medical-exam", label: "Immigration Medical Exam" },
+    { href: "/insurance-information", label: "Insurance Information" },
     { href: "/future-employee", label: "Careers" },
     { href: "/contact", label: "Contact" },
   ];

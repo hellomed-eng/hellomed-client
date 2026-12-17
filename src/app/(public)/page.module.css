@@ -1,14 +1,10 @@
 .main {
-  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 40%, #f8fafc 100%);
+  background:#fff;
   color: #111827;
 }
 
 .hero {
-  background: radial-gradient(
-    circle at 20% 20%,
-    rgba(14, 116, 144, 0.12),
-    transparent 55%
-  );
+background:#fff;
   position: relative;
   overflow: hidden;
 }
@@ -19,7 +15,7 @@
   gap: 2.5rem;
   position: relative;
   z-index: 1;
-  min-height: 70vh;
+  
   align-items: center;
 }
 
@@ -41,19 +37,19 @@
   letter-spacing: 0.2em;
   font-size: clamp(0.75rem, 0.6vw, 0.9rem);
   font-weight: 600;
-  color: #64748b;
+  color:#255C4F;
 }
 
 .heroTitle {
   font-size: clamp(2.1rem, 4.6vw, 3.6rem);
   line-height: 1.1;
-  font-weight: 700;
+  font-weight:600;color:#153C55;letter-spacing:-.02em;
 }
 
 .heroSubtitle {
   font-size: clamp(1rem, 1.6vw, 1.35rem);
   line-height: 1.7;
-  color: #475569;
+  color:#6e6e73;
 }
 
 .heroActions {
@@ -82,13 +78,13 @@
 }
 
 .primaryButton {
-  background: #b91c1c;
+  background:#AD1F23;
   color: #fff;
   box-shadow: 0 12px 24px rgba(185, 28, 28, 0.22);
 }
 
 .primaryButton:hover {
-  background: #9f1d1d;
+  background:#8f1a1e;
   box-shadow: 0 18px 34px rgba(185, 28, 28, 0.35);
   transform: translateY(-3px) scale(1.02);
 }
@@ -138,15 +134,13 @@
 }
 
 .heroMedia {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
+  position: relative;
+  width: min(1100px, 92vw);
+  aspect-ratio: 16/7;
+  margin: 0 auto 3rem;
+  border-radius: 28px;
   overflow: hidden;
-  box-shadow: none;
-  opacity: 0.25;
-  z-index: 0;
+  box-shadow: 0 18px 48px rgba(21,60,85,.16);
 }
 
 .heroImage {
@@ -161,12 +155,12 @@
 }
 
 .sectionAlt {
-  background: linear-gradient(120deg, #ffffff 0%, #f8fafc 65%, #eef2ff 100%);
+  background:#f5f5f7;
 }
 
 .sectionDark {
-  background: linear-gradient(135deg, #0f172a 0%, #0b1f3a 100%);
-  color: #f8fafc;
+  background:#f5f5f7;
+  color:#153C55;
 }
 
 .sectionTightBottom {
@@ -198,11 +192,11 @@
 }
 
 .sectionSubtitle {
-  color: #475569;
+  color:#6e6e73;
 }
 
 .sectionHeaderLight p {
-  color: #e2e8f0;
+  color:#6e6e73;
 }
 
 .sectionEyebrow {
@@ -223,7 +217,7 @@
 .featureCard {
   background: #fff;
   padding: 1.5rem;
-  border-radius: 16px;
+  border-radius:20px;
   border: 1px solid rgba(148, 163, 184, 0.25);
   box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
   transition:
@@ -242,7 +236,7 @@
 }
 
 .featureCard p {
-  color: #475569;
+  color:#6e6e73;
   font-size: clamp(0.95rem, 1.1vw, 1.15rem);
   line-height: 1.6;
 }
@@ -252,12 +246,10 @@
   gap: 1.5rem;
 }
 
-.carouselSection {
-  display: none;
-}
+.carouselSection{display:block}
 
 .carouselFrame {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background:#fff;
   padding: 2rem 1.5rem;
   border-radius: 24px;
   overflow: hidden;
@@ -267,7 +259,7 @@
 }
 
 .hoursPanel {
-  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  background:#fff;
   color: #0f172a;
   padding: 1.5rem;
   border-radius: 20px;
@@ -275,9 +267,7 @@
 }
 
 @media (min-width: 1024px) {
-  .carouselSection {
-    display: block;
-  }
+
 
   .section,
   .sectionAlt,

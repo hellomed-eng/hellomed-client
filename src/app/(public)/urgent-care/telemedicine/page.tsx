@@ -13,10 +13,11 @@ import {
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Telemedicine Urgent Care Ann Arbor",
+  title: "Telemedicine Urgent Care in Ann Arbor | HELLOMED",
   description:
     "Access quality healthcare from anywhere through HELLOMED's telemedicine services. Connect with our experienced providers via secure video consultations.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
+  alternates: { canonical: "https://www.hello-med.com/urgent-care/telemedicine" },
 };
 
 export default function TelemedicinePage() {
