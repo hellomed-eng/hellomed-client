@@ -18,6 +18,7 @@ export default function LandingNavbar() {
     { href: "/immigration-medical-exam", label: "Immigration Medical Exam" },
     { href: "/insurance-information", label: "Insurance Information" },
     { href: "/#faq", label: "FAQ" },
+    { href: "/future-employee", label: "Careers" },
     { href: "/contact", label: "Contact" },
   ];
 
