@@ -31,9 +31,9 @@
 
 .brandLogo {
   position: relative;
-  height:58px;width:143px;
+  width:150px;
   height: auto;
-  aspect-ratio: 751 / 304;
+  aspect-ratio: 694 / 142;
   flex: none;
 }
 
@@ -172,7 +172,7 @@
 
 @media (min-width: 1220px) {
   .brandLogo {
-    width:143px;height:58px;
+    width:150px;
     height: auto;
   }
 
@@ -198,7 +198,7 @@
     display: none;
   }
 }
-@media (max-width:900px){.brandLogo{height:50px;width:124px}}
+@media (max-width:900px){.brandLogo{width:136px;height:auto}}
 .navLink{font-size:15px;font-weight:500;color:#243b4a;padding:8px 10px;min-height:40px;border-radius:999px}
 .navLink:hover{background:#f6f8fa;color:#ad1f23;transform:none}
 .navLink::after{display:none}

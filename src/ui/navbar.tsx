@@ -34,11 +34,12 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/" aria-label="HELLOMED home">
             <Image
-              src="/logo.png"
-              width={240}
-              height={97}
+              src="/logo.svg"
+              width={694}
+              height={142}
+              unoptimized
               alt="HELLOMED logo"
-              className="w-[150px] sm:w-[180px] md:w-[240px] h-auto"
+              className="w-[150px] sm:w-[190px] md:w-[230px] h-auto"
               priority
             />
           </Link>
