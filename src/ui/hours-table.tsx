@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
 import { Table, TableBody, TableCell, TableRow } from "@/ui/external/table";
 import { getLocationsInfo } from "@/apis/locations";
 import { LocationInfo } from "@/lib/types/locations";
 import { isAfter, isBefore, differenceInDays } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 import { formatDate } from "@/lib/features/utils";
-import { motion } from "framer-motion";
 
 interface HoursTableProps {
   /**
@@ -24,7 +22,6 @@ export default function HoursTable({
 }: HoursTableProps) {
   const [locations, setLocations] =
     useState<LocationInfo[]>(initialLocations);
-  const [expandedLocation, setExpandedLocation] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function fetchLocations() {
@@ -70,7 +67,7 @@ export default function HoursTable({
     return <div>{error}</div>;
   }
   return (
-    <div className="grid grid-cols-1 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
       {locations.map(
         ({
           code,
@@ -90,33 +87,14 @@ export default function HoursTable({
           open,
         }) => (
           <div key={code} className="bg-white rounded-[20px] overflow-hidden shadow-[0_4px_24px_rgba(21,60,85,0.08)]">
-            {/* Clickable bar */}
-            <button
-              className="bg-hmblue text-white p-4 cursor-pointer flex justify-between items-center w-full md:text-xl"
-              onClick={() =>
-                code === expandedLocation
-                  ? setExpandedLocation(null)
-                  : setExpandedLocation(code)
-              }
-            >
+            {/* Always-visible clinic hours (approved sample): full week for
+                every location, server-rendered from the admin Change Hours
+                API — no tap/accordion needed to see hours. */}
+            <div className="bg-hmblue text-white p-4 w-full md:text-xl">
               <h3 className="font-bold">{title}</h3>
-              {expandedLocation === code ? <ChevronUp /> : <ChevronDown />}
-            </button>
-
-            {/* Expanded content. Always rendered (collapsed to height 0)
-                so hours are present in the server-rendered HTML. */}
-            <motion.div
-              key={code}
-              initial={false}
-              animate={
-                expandedLocation === code
-                  ? { height: "auto", opacity: 1 }
-                  : { height: 0, opacity: 0 }
-              }
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="overflow-hidden bg-transparent"
-              aria-hidden={expandedLocation !== code}
-            >
+              {address ? <p className="text-sm font-normal opacity-90 mt-1">{address}</p> : null}
+            </div>
+            <div className="bg-transparent">
                   {!open ? (
                     <div className="text-center p-4 bg-red-100 text-red-800">
                       <p className="font-bold text-lg">Closed</p>
@@ -179,7 +157,7 @@ export default function HoursTable({
                       )}
                     </>
                   )}
-            </motion.div>
+            </div>
           </div>
         )
       )}

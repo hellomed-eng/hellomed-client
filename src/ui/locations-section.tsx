@@ -14,6 +14,8 @@ const locations = [
   },
   {
     name: "HELLOMED Urgent Care-Central Campus",
+    address: "625 E Liberty St, Suite 10 (Lower Level), Ann Arbor, MI 48104",
+    phone: "(734) 707-1904",
     pageUrl: "/locations/central-campus",
     imageUrl: "/central-location.png",
     mapUrl:
@@ -26,6 +28,8 @@ const locations = [
   },
   {
     name: "HELLOMED Urgent Care-North Campus",
+    address: "2731 Plymouth Rd, Ann Arbor, MI 48105",
+    phone: "(734) 619-0777",
     pageUrl: "/locations/north-campus",
     imageUrl: "/north-location.png",
     mapUrl:
@@ -38,6 +42,8 @@ const locations = [
   },
   {
     name: "HELLOMED Urgent Care in Meijer",
+    address: "3145 Ann Arbor-Saline Rd, Inside Meijer, Ann Arbor, MI 48103",
+    phone: "(734) 255-3185",
     pageUrl: "/locations/meijer",
     imageUrl: "/meijer's-location.png",
     mapUrl:
@@ -78,6 +84,8 @@ export default function LocationsSection({
             internalUrl={location.internalUrl}
             pageUrl={location.pageUrl}
             alt={location.alt}
+            address={location.address}
+            phone={location.phone}
             lat={location.lat}
             lng={location.lng}
           />

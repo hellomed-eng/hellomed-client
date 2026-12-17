@@ -9,6 +9,8 @@ interface LocationCardProps {
   pageUrl?: string;
   mapUrl: string;
   alt: string;
+  address?: string;
+  phone?: string;
   lat?: number;
   lng?: number;
 }
@@ -20,6 +22,8 @@ export default function LocationCard({
   pageUrl,
   mapUrl,
   alt,
+  address,
+  phone,
   lat,
   lng,
 }: LocationCardProps) {
@@ -42,6 +46,8 @@ export default function LocationCard({
       </div>
       <div className="py-3 text-center">
         <div className="font-semibold text-2xl text-hmblue">{name}</div>
+        {address && <address className="not-italic text-sm text-[#6e6e73] mt-1 px-3">{address}</address>}
+        {phone && <a href={`tel:+1${phone.replace(/\D/g, "")}`} className="block text-sm font-medium text-hmblue hover:underline mt-0.5">{phone}</a>}
         {pageUrl && (
           <Link
             href={pageUrl}
