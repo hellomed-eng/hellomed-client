@@ -2,29 +2,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import styles from "./page.module.css";
-import HoursTable from "@/ui/hours-table";
-import { fetchLocations } from "@/lib/hours";
-import LocationsSection from "@/ui/locations-section";
-import Carousel from "@/ui/landing-page/carousel";
-import ReviewsGrid from "@/ui/reviews-grid";
+import { fetchLocations, matchLocation } from "@/lib/hours";
+import { clinicLocations } from "@/lib/content/clinic-locations";
 import { buildHomeStructuredData } from "@/lib/content/structured-data/home";
 import { homeFaqStructuredData } from "@/lib/content/structured-data/home-faq";
-import HomeFaqSection from "@/ui/landing-page/home-faq-section";
+import { homeFaq } from "@/lib/content/home-faq";
 import { fetchNewsItems } from "@/lib/news";
+import HomeLocations from "@/ui/landing-page/home-locations";
+
+// Homepage rebuilt to match the approved sample landing page file exactly:
+// centered hero + collage, 6 photo service cards, locations & hours cards,
+// What's new (admin Manage Carousel), FAQ, navy closing panel (in footer).
+// Hours come from the admin "Change hours" locations API via @/lib/hours.
 
 export const metadata: Metadata = {
-  title: "Urgent Care in Ann Arbor, MI | HELLOMED",
+  title: "Urgent Care in Ann Arbor, MI | HELLOMED Walk-In Clinic",
   description:
-    "Looking for the best urgent care in Ann Arbor? HelloMed offers fast, affordable healthcare solutions at our walk-in clinics on Meijer Ann Arbor-Saline Rd & Plymouth Rd & Liberty St. Walk-ins welcome.",
+    "Walk-in urgent care in Ann Arbor at three HELLOMED clinics — Central Campus, North Campus, and inside Meijer. Sick visits from $99, no appointment needed.",
   metadataBase: new URL("https://www.hello-med.com"),
-  alternates: {
-    canonical: "https://www.hello-med.com",
-  },
+  alternates: { canonical: "https://www.hello-med.com/" },
   openGraph: {
-    title: "Best Urgent Care Inside Meijer Ann Arbor-Saline Rd | HELLOMED",
+    title: "Urgent Care in Ann Arbor, MI | HELLOMED Walk-In Clinic",
     description:
-      "Looking for the best urgent care in Ann Arbor? HelloMed offers fast, affordable healthcare solutions at our walk-in clinics on Plymouth Rd & Meijer Ann Arbor-Saline Rd. Walk-ins welcome.",
-    url: "https://www.hello-med.com",
+      "Walk-in urgent care in Ann Arbor at three HELLOMED clinics — Central Campus, North Campus, and inside Meijer. Sick visits from $99, no appointment needed.",
+    url: "https://www.hello-med.com/",
     siteName: "HELLOMED Urgent Care",
     images: [
       {
@@ -39,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Urgent Care Inside Meijer Ann Arbor-Saline Rd | HELLOMED",
+    title: "Urgent Care in Ann Arbor, MI | HELLOMED Walk-In Clinic",
     description:
-      "Looking for the best urgent care in Ann Arbor? HelloMed offers fast, affordable healthcare solutions.",
+      "Walk-in urgent care in Ann Arbor at three HELLOMED clinics — Central Campus, North Campus, and inside Meijer. Sick visits from $99, no appointment needed.",
     images: ["https://www.hello-med.com/landing-img.webp"],
   },
   robots: {
@@ -57,10 +58,74 @@ export const metadata: Metadata = {
   },
 };
 
+const services = [
+  {
+    img: "/sample-urgent.svg",
+    alt: "A HELLOMED clinician listening to a patient with a stethoscope in an Ann Arbor urgent care exam room",
+    title: "Walk-In Urgent Care in Ann Arbor",
+    copy: "Care that says hello — three HELLOMED locations. Central Campus, North Campus, and inside Meijer. No appointment needed.",
+    link: "/urgent-care",
+    linkText: "Urgent care in Ann Arbor ›",
+  },
+  {
+    img: "/sample-hero.svg",
+    alt: "A calm, bright HELLOMED walk-in clinic reception and waiting area in Ann Arbor",
+    title: "Primary Care & Physicals in Ann Arbor",
+    copy: "Everyday primary care, annual checkups, and school and sports physicals — since 2014.",
+    link: "/primary-care",
+    linkText: "Primary care in Ann Arbor ›",
+    id: "primary-care",
+  },
+  {
+    img: "/sample-immigration.svg",
+    alt: "A passport resting on Form I-693 immigration medical exam paperwork",
+    title: "Immigration Medical Exam in Ann Arbor",
+    copy: "Form I-693, done right — by a USCIS-designated civil surgeon. HELLOMED completes immigration medical exams for green card applicants in Ann Arbor, including the required labs and vaccination record review.",
+    price: "$359 standard · $259 with insurance",
+    link: "/immigration-medical-exam",
+    linkText: "Immigration medical exam in Ann Arbor ›",
+    id: "immigration",
+  },
+  {
+    img: "/sample-std.svg",
+    alt: "Gloved hands holding blood sample tubes for confidential STD testing in a laboratory",
+    title: "STD Testing in Ann Arbor",
+    copy: "Confidential, judgment-free STD and STI testing, steps from U-M Central Campus.",
+    link: "/primary-care/std-testing",
+    linkText: "Walk in for STD testing ›",
+  },
+  {
+    img: "/sample-xray.svg",
+    alt: "A modern X-ray imaging room at HELLOMED North Campus in Ann Arbor",
+    title: "On-Site X-Ray in Ann Arbor",
+    copy: "Digital X-ray at North Campus and inside Meijer. Answers before you leave. Central Campus does not offer on-site X-ray.",
+    link: "/urgent-care/imaging-services",
+    linkText: "X-ray & imaging services ›",
+  },
+  {
+    img: "/sample-telemed.svg",
+    alt: "A patient at home on a telemedicine video call with a HELLOMED doctor on her laptop",
+    title: "Telemedicine Visits in Michigan",
+    copy: "Care from your couch. Same HELLOMED clinicians, from anywhere in Michigan.",
+    link: "/urgent-care/telemedicine",
+    linkText: "Telemedicine visits in Michigan ›",
+  },
+];
+
 export default async function LandingPage() {
   const homeStructuredData = await buildHomeStructuredData();
   const locations = await fetchLocations();
-  const newsItems = await fetchNewsItems();
+  const newsItems = (await fetchNewsItems()).slice(0, 3);
+  const clinics = clinicLocations.map((clinic) => ({
+    slug: clinic.slug,
+    name: clinic.name,
+    address: `${clinic.streetAddress}${clinic.addressLine2 ? `, ${clinic.addressLine2}` : ""}, Ann Arbor, MI ${clinic.postalCode}`,
+    phoneDisplay: clinic.phoneDisplay,
+    phoneE164: clinic.phoneE164,
+    mapUrl: clinic.mapUrl,
+    hours: matchLocation(locations, clinic.hoursMatch) ?? null,
+  }));
+
   return (
     <main className={styles.main}>
       <script
@@ -69,239 +134,154 @@ export default async function LandingPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(homeFaqStructuredData),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqStructuredData) }}
       />
 
-      {/* Hero — left-aligned two-column approved-sample layout */}
-      <section className={styles.hero} id="about">
-        <div className={`hm-wrap ${styles.heroInner}`}>
-          <div className={styles.heroContent}>
-            <p className="hm-pill">Urgent Care Clinic Ann Arbor</p>
-            <h1 className={styles.heroTitle}>
-              Walk-In <span className={styles.heroAccent}>Urgent Care</span>{" "}
-              in Ann Arbor
-            </h1>
-            <p className={styles.heroPhrase}>Care that says hello.</p>
-            <p className={styles.heroSubtitle}>
-              HELLOMED Walk-in Clinic is a neighborhood-focused clinic dedicated
-              to providing medical care in an accessible and convenient way. We
-              are here to serve the urgent healthcare needs of the Ann Arbor
-              community and have been doing so since 2014.
-            </p>
-            <div className={styles.heroActions}>
-              <Link href="/make-appointment" className={styles.primaryButton}>
-                Walk-in or Book Online
-              </Link>
-              <Link href="/contact" className={styles.secondaryButton}>
-                Contact Us
-              </Link>
-            </div>
-            <nav className={styles.heroTextLinks} aria-label="Explore HELLOMED">
-              <a href="tel:+17342101122">Call (734) 210-1122</a>
-              <Link href="/urgent-care">Explore urgent care</Link>
-              <Link href="/primary-care">Explore primary care</Link>
-              <Link href="/immigration-medical-exam">
-                Immigration Medical Exam
-              </Link>
-              <Link href="/insurance-information">Insurance Information</Link>
-            </nav>
+      {/* Hero — centered type + photo collage, as in the sample file */}
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <p className={styles.eyebrowRed}>
+            <span className={styles.eyebrowDotRed} />
+            Urgent Care Clinic · Ann Arbor, Michigan
+          </p>
+          <h1 className={styles.heroTitle}>
+            Walk-In <span className={styles.heroAccent}>Urgent Care</span> in
+            Ann Arbor
+          </h1>
+          <p className={styles.lede}>
+            Care that says hello — three HELLOMED locations. Central Campus,
+            North Campus, and inside Meijer. No appointment needed.
+          </p>
+          <p className={styles.ledeDetail}>
+            HELLOMED is a neighborhood walk-in clinic serving Ann Arbor since
+            2014 — same-day care for flu, strep throat, COVID-19, UTIs,
+            sprains, and minor injuries, plus primary care, STD testing,
+            on-site X-ray, telemedicine, and immigration medical exams.
+          </p>
+          <div className={styles.heroActions}>
+            <Link href="/locations" className={styles.btnRed}>
+              Find an urgent care location
+            </Link>
+            <a href="tel:+17342101122" className={styles.btnOutline}>
+              Call (734) 210-1122
+            </a>
           </div>
-
-          <div className={styles.heroCollage} aria-label="Inside HELLOMED">
-            <div className={styles.collageMain}>
-              <Image
-                src="/sample-urgent.svg"
-                alt="A HELLOMED clinician listening to a patient with a stethoscope in an Ann Arbor urgent care clinic"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className={styles.heroImage}
-              />
+          <p className={styles.heroNote}>
+            Serving Ann Arbor since 2014 · Walk-ins welcome · Sunday urgent
+            care at Central Campus · Saturday urgent care inside Meijer
+          </p>
+          <div className={styles.heroVisual} aria-hidden="true">
+            <figure className={styles.heroMain}>
+              <Image src="/sample-urgent.svg" alt="" fill priority sizes="(max-width: 900px) 100vw, 720px" className={styles.cover} />
+              <figcaption className={styles.heroCaption}>
+                <span className={styles.greenDot} />
+                Walk-ins welcome — no appointment needed
+              </figcaption>
+            </figure>
+            <div className={styles.heroSide}>
+              <figure className={styles.heroSideFig}>
+                <Image src="/sample-hero.svg" alt="" fill sizes="(max-width: 900px) 50vw, 420px" className={styles.cover} />
+              </figure>
+              <figure className={styles.heroSideFig}>
+                <Image src="/sample-telemed.svg" alt="" fill sizes="(max-width: 900px) 50vw, 420px" className={styles.cover} />
+              </figure>
             </div>
-            <div className={`${styles.collageSmall} ${styles.collageImmigration}`}>
-              <Image
-                src="/sample-hero.svg"
-                alt="A calm, bright HELLOMED walk-in clinic reception and waiting area in Ann Arbor"
-                fill
-                sizes="(max-width: 1024px) 45vw, 22vw"
-                className={styles.heroImage}
-              />
-            </div>
-            <div className={`${styles.collageSmall} ${styles.collageTelemedicine}`}>
-              <Image
-                src="/sample-telemed.svg"
-                alt="A patient at home on a telemedicine video call with a HELLOMED doctor"
-                fill
-                sizes="(max-width: 1024px) 45vw, 22vw"
-                className={styles.heroImage}
-              />
-            </div>
-            <p className={styles.collageBadge}>3 locations. 1 hello.</p>
           </div>
         </div>
       </section>
 
       {/* Services */}
-      <section className={styles.section} id="services">
-        <div className="hm-wrap">
-          <div className="hm-section-head">
-            <p className="hm-pill">Care that fits your schedule</p>
-            <h2 className="hm-section-title">Walk-In Clinic Ann Arbor</h2>
-            <p className="hm-section-sub">
-              We blend quick access with thoughtful care, so you can get back to
-              your day confidently.
-            </p>
+      <section className={styles.services} id="urgent-care">
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}><span className={styles.eyebrowDot} />Services</p>
+          <h2 className={styles.h2}>HELLOMED Services in Ann Arbor</h2>
+          <p className={styles.sub}>
+            Urgent care, primary care, immigration exams, STD testing, X-ray,
+            and telemedicine — at Central Campus, North Campus, and inside
+            Meijer.
+          </p>
+          <div className={styles.svcGrid}>
+            {services.map((s) => (
+              <article key={s.title} id={s.id} className={styles.svc}>
+                <div className={styles.svcPhoto}>
+                  <Image src={s.img} alt={s.alt} fill loading="lazy" sizes="(max-width: 900px) 100vw, 380px" className={styles.cover} />
+                </div>
+                <div className={styles.svcBody}>
+                  <h3>{s.title}</h3>
+                  <p>{s.copy}</p>
+                  {s.price ? <p className={styles.pricePill}>{s.price}</p> : null}
+                  <Link href={s.link} className={styles.more}>{s.linkText}</Link>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className={styles.featureGrid}>
-            <article className={`hm-card ${styles.featureCard}`}>
-              <h3>Fast, friendly visits</h3>
-              <p>
-                Same-day walk-ins and appointments with a team that takes time
-                to listen.
-              </p>
-            </article>
-            <article className={`hm-card ${styles.featureCard}`}>
-              <h3>Primary &amp; urgent care</h3>
-              <p>
-                From annual checkups to unexpected injuries, we are here when
-                you need us most.
-              </p>
-            </article>
-            <article className={`hm-card ${styles.featureCard}`}>
-              <h3>Convenient locations</h3>
-              <p>
-                Three community clinics across Ann Arbor, easy parking, and
-                walk-ins welcome with no appointment needed.
-              </p>
-            </article>
-            <article className={`hm-card ${styles.featureCard} ${styles.serviceCard}`}>
-              <p className={styles.cardKicker}>Urgent care</p>
-              <h3>Walk in. Feel better.</h3>
-              <p>Same-day care for illness, injury, labs, and more.</p>
-              <Link href="/urgent-care" className={styles.cardLink}>
-                Explore urgent care &rarr;
-              </Link>
-            </article>
-            <article className={`hm-card ${styles.featureCard} ${styles.serviceCard}`}>
-              <p className={styles.cardKicker}>Primary care</p>
-              <h3>Your everyday doctor</h3>
-              <p>Checkups, physicals, and ongoing care for the whole family.</p>
-              <Link href="/primary-care" className={styles.cardLink}>
-                Explore primary care &rarr;
-              </Link>
-            </article>
-            <article className={`hm-card ${styles.featureCard} ${styles.serviceCard} ${styles.highlightCard}`}>
-              <p className={styles.cardKicker}>Immigration medical exam</p>
-              <h3>Form I-693, done right</h3>
-              <p>
-                USCIS immigration medical exams for <strong>$359</strong>, or{" "}
-                <strong>$259</strong> with insurance.
-              </p>
-              <Link href="/immigration-medical-exam" className={styles.cardLink}>
-                Immigration Medical Exam &rarr;
-              </Link>
-            </article>
-            <article className={`hm-card ${styles.featureCard} ${styles.serviceCard}`}>
-              <p className={styles.cardKicker}>Telemedicine</p>
-              <h3>Care from your couch</h3>
-              <p>See a HELLOMED provider by secure video, from anywhere.</p>
-              <Link href="/urgent-care/telemedicine" className={styles.cardLink}>
-                Telemedicine &rarr;
-              </Link>
-            </article>
-            <article className={`hm-card ${styles.featureCard} ${styles.serviceCard}`}>
-              <p className={styles.cardKicker}>Insurance</p>
-              <h3>Coverage, made clear</h3>
-              <p>See the plans we accept before you come in.</p>
-              <Link href="/insurance-information" className={styles.cardLink}>
-                Insurance Information &rarr;
-              </Link>
-            </article>
-            <article className={`hm-card ${styles.featureCard} ${styles.serviceCard}`}>
-              <p className={styles.cardKicker}>Locations</p>
-              <h3>3 locations. 1 hello.</h3>
-              <p>Central Campus, North Campus, and inside Meijer.</p>
-              <Link href="/locations" className={styles.cardLink}>
-                Locations &rarr;
-              </Link>
-            </article>
-          </div>
+          <p className={styles.insuranceLine}>
+            Most insurance plans accepted, with self-pay rates and a Budget
+            Saving Program if you are uninsured.{" "}
+            <Link href="/insurance-information">Insurance Information ›</Link>
+          </p>
         </div>
       </section>
 
-      {/* Reviews */}
-      <section className={styles.sectionAlt} id="reviews">
-        <div className="hm-wrap">
-          <div className="hm-section-head">
-            <p className="hm-pill">What patients say</p>
-            <h2 className="hm-section-title">
-              Trusted by the Ann Arbor Community
-            </h2>
-          </div>
-          <ReviewsGrid />
+      {/* Locations & hours — admin Change Hours API */}
+      <section className={styles.locations} id="locations">
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}><span className={styles.eyebrowDot} />Locations &amp; hours</p>
+          <h2 className={styles.h2}>Three Urgent Care Locations in Ann Arbor</h2>
+          <p className={styles.sub}>
+            Which hello is closest? Live open-now status, in Ann Arbor time. 3
+            locations. 1 hello.
+          </p>
+          <HomeLocations clinics={clinics} />
         </div>
       </section>
 
-      {/* What's new */}
-      <section className={`${styles.section} ${styles.carouselSection}`}>
-        <div className="hm-wrap">
-          <div className="hm-section-head">
-            <p className="hm-pill">News &amp; updates</p>
-            <h2 className="hm-section-title">What&apos;s new at HELLOMED</h2>
-            <p className="hm-section-sub">
-              Updates, announcements, and community highlights.
-            </p>
-          </div>
-          <div className={styles.carouselFrame}>
-            <Carousel items={newsItems} />
-          </div>
-        </div>
-      </section>
-
-      {/* Clinic Hours */}
-      <section className={styles.sectionAlt} id="hours">
-        <div className="hm-wrap">
-          <div className="hm-section-head">
-            <p className="hm-pill">When we&apos;re open</p>
-            <h2 className="hm-section-title">Clinic Hours</h2>
-            <p className="hm-section-sub">
-              All three clinics, full week — updated from our admin dashboard.
-            </p>
-          </div>
-          <div className={styles.hoursPanel}>
-            <HoursTable initialLocations={locations} />
-          </div>
+      {/* What's new — admin Manage Carousel */}
+      <section className={styles.news} id="whats-new">
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}><span className={styles.eyebrowDot} />Announcements</p>
+          <h2 className={styles.h2}>What&apos;s new at HELLOMED</h2>
+          <p className={styles.sub}>Updates, announcements, and community highlights.</p>
+          {newsItems.length === 0 ? (
+            <p className={styles.sub}>No updates published right now.</p>
+          ) : (
+            <div className={styles.newsGrid}>
+              {newsItems.map((item, i) => (
+                <article key={`${item.title}-${i}`} className={i === 0 ? styles.newsFeatured : styles.newsCard}>
+                  <p className={styles.newsCat}>Announcement</p>
+                  <h3>{item.title}</h3>
+                  {item.description ? <p className={styles.newsSummary}>{item.description}</p> : null}
+                  {item.href ? (
+                    <a href={item.href} className={styles.newsLink}>Learn more ›</a>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* FAQ */}
-      <section className={styles.section} id="faq">
-        <div className="hm-wrap">
-          <div className="hm-section-head">
-            <p className="hm-pill">Questions</p>
-            <h2 className="hm-section-title">Frequently Asked Questions</h2>
+      <section className={styles.faq} id="faq">
+        <div className={styles.wrap}>
+          <p className={styles.eyebrow}><span className={styles.eyebrowDot} />Questions</p>
+          <h2 className={styles.h2}>Ann Arbor Urgent Care Questions</h2>
+          <div className={styles.faqList}>
+            {homeFaq.map((item) => (
+              <details key={item.question} className={styles.faqItem}>
+                <summary>
+                  {item.question}
+                  <span className={styles.faqIcon} aria-hidden="true" />
+                </summary>
+                <p>
+                  {item.answer}
+                  {item.question.startsWith("What insurance") ? (
+                    <> <Link href="/insurance-information">See Insurance Information</Link></>
+                  ) : null}
+                </p>
+              </details>
+            ))}
           </div>
-          <HomeFaqSection />
-        </div>
-      </section>
-
-      {/* Locations */}
-      <section
-        className={`${styles.sectionAlt} ${styles.sectionTightBottom}`}
-        id="locations"
-      >
-        <div className="hm-wrap">
-          <div className="hm-section-head">
-            <p className="hm-pill">Find us</p>
-            <h2 className="hm-section-title">Locations</h2>
-            <p className="hm-section-sub">
-              Choose the clinic that works best for you. Appointments are
-              available at all three locations.
-            </p>
-          </div>
-          <LocationsSection appointmentLinks />
         </div>
       </section>
     </main>

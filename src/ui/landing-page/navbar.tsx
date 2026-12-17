@@ -9,7 +9,7 @@ export default function LandingNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const primaryLink = {
     href: "/make-appointment",
-    label: "Walk-in or Book Online",
+    label: "Make an appointment now",
   };
   const navLinks = [
     { href: "/locations", label: "Locations" },
@@ -17,16 +17,16 @@ export default function LandingNavbar() {
     { href: "/primary-care", label: "Primary Care" },
     { href: "/immigration-medical-exam", label: "Immigration Medical Exam" },
     { href: "/insurance-information", label: "Insurance Information" },
-    { href: "/future-employee", label: "Careers" },
+    { href: "/#faq", label: "FAQ" },
     { href: "/contact", label: "Contact" },
   ];
 
   return (
     <nav className={styles.navbar}>
       <div className={styles.navInner}>
-        <Link href="/" className={styles.brand}>
+        <Link href="/" className={styles.brand} aria-label="HELLOMED Walk-In Clinic — urgent care in Ann Arbor, home">
           <span className={styles.brandLogo}>
-            <Image src="/logo.png" alt="HELLOMED logo" fill />
+            <Image src="/logo.png" alt="HELLOMED Walk-In Clinic logo" fill />
           </span>
         </Link>
         <div className={styles.navActions}>
