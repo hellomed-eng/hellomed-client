@@ -57,6 +57,33 @@ export default async function UrgentHome() {
       {/* Hero */}
       <UrgentMainBackground />
 
+      {/* Direct-answer intro for search/AI: who, where, price, weekend, X-ray */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="hm-wrap mx-auto w-full max-w-4xl px-6 text-left">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#153C55]">
+            Walk-in urgent care in Ann Arbor — three locations
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-700">
+            HELLOMED is a walk-in urgent care clinic in Ann Arbor, Michigan,
+            with three locations: HELLOMED Urgent Care-Central Campus (625 E
+            Liberty St, open Sundays 11am–4pm), HELLOMED Urgent Care-North
+            Campus (2731 Plymouth Rd), and HELLOMED Urgent Care in Meijer
+            (3145 Ann Arbor-Saline Rd, open Saturdays 10am–4pm). No
+            appointment is needed — walk in or book online. Sick visits start
+            at $99 for self-pay patients, most major insurance is accepted,
+            and on-site X-ray is available at North Campus and inside Meijer
+            (Central Campus has no on-site X-ray).
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 font-semibold text-[#153C55]">
+            <Link href="/urgent-care/ear-wax-removal" className="underline">Ear wax removal</Link>
+            <Link href="/urgent-care/x-ray" className="underline">X-ray</Link>
+            <Link href="/urgent-care/weekend-hours" className="underline">Sunday &amp; Saturday hours</Link>
+            <Link href="/primary-care/std-testing" className="underline">STD testing</Link>
+            <Link href="/locations" className="underline">All locations &amp; hours</Link>
+          </div>
+        </div>
+      </section>
+
       {/* Services Section (before Clinic Hours) */}
       <UrgentServicesSection />
 

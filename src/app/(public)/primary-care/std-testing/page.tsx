@@ -205,11 +205,58 @@ export default function STDScreeningPage() {
         </div>
       </section>
 
+      <section className="mb-12">
+        <h2 className="text-2xl xl:text-3xl font-semibold mb-4">
+          STD Testing in Ann Arbor — Questions Answered
+        </h2>
+        <div className="space-y-5 xl:text-lg">
+          <div>
+            <h3 className="font-semibold">Where can I get STD testing in Ann Arbor?</h3>
+            <p>HELLOMED offers confidential STD testing at HELLOMED Urgent Care-Central Campus (625 E Liberty St, near the University of Michigan), HELLOMED Urgent Care-North Campus (2731 Plymouth Rd), and HELLOMED Urgent Care in Meijer (3145 Ann Arbor-Saline Rd). Walk in during clinic hours or book online.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">How fast are STD test results?</h3>
+            <p>On-site laboratory testing with results available in one to two days for most tests.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">Is STD testing confidential?</h3>
+            <p>Yes. All information is kept confidential, and testing is conducted in a comfortable, discreet environment.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">How much does STD testing cost?</h3>
+            <p>Cost depends on the tests ordered and your insurance. HELLOMED accepts most major insurance plans; call (734) 210-1122 for self-pay pricing before your visit.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">Do I need an appointment?</h3>
+            <p>No. Walk in during clinic hours, including Sundays at Central Campus (11am–4pm) and Saturdays inside Meijer (10am–4pm), or book online.</p>
+          </div>
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                ["Where can I get STD testing in Ann Arbor?", "HELLOMED offers confidential STD testing at Central Campus (625 E Liberty St), North Campus (2731 Plymouth Rd), and inside Meijer (3145 Ann Arbor-Saline Rd). Walk in or book online."],
+                ["How fast are STD test results?", "On-site laboratory testing with results available in one to two days for most tests."],
+                ["Is STD testing confidential?", "Yes. All information is kept confidential, and testing is conducted in a comfortable, discreet environment."],
+                ["Do I need an appointment for STD testing?", "No. Walk in during clinic hours, including Sundays at Central Campus and Saturdays inside Meijer, or book online."],
+              ].map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            }),
+          }}
+        />
+      </section>
+
       <div className="text-center">
         <Link href="/make-appointment">
           <Button size="lg" className="mt-4 h-12 text-lg xl:text-2xl">
             <Calendar className="mr-1 mb-1" />
-            Make an Appointment
+            Walk in or Book Online
           </Button>
         </Link>
       </div>
