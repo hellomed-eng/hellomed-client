@@ -178,21 +178,21 @@ export default async function ClinicLocationPage({ params }: PageProps) {
       />
 
       {/* Header */}
-      <section className="bg-hmblue text-white">
+      <section className="bg-[#f5f5f7] text-[#153C55]">
         <div className="container mx-auto grid gap-8 px-4 py-10 md:grid-cols-2 md:items-center md:py-14">
           <div>
-            <nav aria-label="Breadcrumb" className="text-sm text-blue-100">
+            <nav aria-label="Breadcrumb" className="text-sm text-[#255C4F]">
               <Link href="/" className="hover:underline">Home</Link>
               <span aria-hidden="true"> / </span>
               <Link href="/locations" className="hover:underline">Locations</Link>
               <span aria-hidden="true"> / </span>
               <span aria-current="page">{clinic.name}</span>
             </nav>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-blue-100">
+            <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-[#255C4F]">
               Walk-in urgent care · Ann Arbor, MI
             </p>
-            <h1 className="mt-2 text-3xl font-bold md:text-4xl">{clinic.name}</h1>
-            <p className="mt-3 text-lg text-blue-50">{clinic.tagline}</p>
+            <h1 className="mt-2 text-3xl font-bold text-[#153C55] md:text-4xl" style={{ color: "#153C55" }}>{clinic.name}</h1>
+            <p className="mt-3 text-lg text-slate-700">{clinic.tagline}</p>
             <address className="mt-5 flex items-start gap-2 not-italic">
               <MapPin className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
               <span>
@@ -205,7 +205,7 @@ export default async function ClinicLocationPage({ params }: PageProps) {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={`tel:${clinic.phoneE164}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 font-bold text-hmblue hover:bg-blue-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#153C55] px-4 py-2 font-bold text-white hover:bg-[#255C4F]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call {clinic.phoneDisplay}
@@ -223,12 +223,12 @@ export default async function ClinicLocationPage({ params }: PageProps) {
                 href={clinic.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white px-4 py-2 font-bold text-white hover:bg-white hover:text-hmblue"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#153C55] px-4 py-2 font-bold text-[#153C55] hover:bg-[#153C55] hover:text-white"
               >
                 Get directions
               </a>
             </div>
-            <p className="mt-4 text-sm text-blue-100">
+            <p className="mt-4 text-sm text-slate-600">
               Walk-ins welcome. Sick visits start at {SICK_VISIT_PRICE}.
             </p>
           </div>
