@@ -30,7 +30,7 @@ export const DesktopMenuItem = ({
   bgColor: any;
 }) => {
   return (
-    <div className="divide-y py-3" onMouseEnter={() => setActive(item.name)}>
+    <div className="py-3" onMouseEnter={() => setActive(item.name)}>
       <div className="font-semibold lg:text-lg text-nowrap text-center mr-6 lg:mr-10">
         {item.dropdown.length === 0 ? (
           <Link href={item.href}>{item.name}</Link>
@@ -40,14 +40,14 @@ export const DesktopMenuItem = ({
       </div>
       {active === item.name && item.dropdown.length !== 0 && (
         <div
-          className={`absolute top-[167px] left-0 w-full ${bgColor} py-4 px-6`}
+          className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl shadow-[0_24px_48px_rgba(21,60,85,0.16)] rounded-b-[20px] py-4 px-6"
         >
           <div className="max-w-7xl mx-auto flex flex-wrap justify-start">
             {item.dropdown.map((subItem: any, i: number) => (
               <Link
                 key={i}
                 href={subItem.href}
-                className="w-3/12 px-4 py-2 text-center text-white hover:font-bold"
+                className="w-3/12 px-4 py-2 text-center text-hmblue hover:font-bold hover:bg-[#f5f5f7] rounded-xl"
               >
                 {subItem.name}
               </Link>

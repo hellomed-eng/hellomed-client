@@ -13,10 +13,10 @@ export default function GeriatricUrgentCarePage() {
 }
 
 export const metadata: Metadata = {
-  title: "Geriatric Urgent Care",
+  title: "Geriatric Urgent Care Treatment in Ann Arbor | HELLOMED",
   description:
     "Geriatric urgent care services at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/geriatric-urgent-care",

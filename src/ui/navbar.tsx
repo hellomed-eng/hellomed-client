@@ -15,6 +15,9 @@ import {
   MobileMenuItem,
 } from "@/ui/navbar-components";
 
+// Clean modern glass navigation (approved redesign sample). Same menu
+// contents/links as before; one booking CTA ("Walk-in or Book Online")
+// plus Contact — no duplicate "Book Now".
 export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
   const [navOpen, setNavOpen] = useState(false);
   const [active, setActive] = useState(null);
@@ -24,80 +27,48 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
     primary: primaryNavBarItems,
   };
 
-  const bgVariants = {
-    urgent: "bg-hmred",
-    primary: "bg-hmgreen-dark",
-  };
-
-  const darkBgVariants = {
-    urgent: "bg-hmblue",
-    primary: "bg-hmblack",
-  };
-
-  const hoverBgVariants = {
-    urgent: "hover:bg-slate-600",
-    primary: "hover:bg-slate-600",
-  };
-
   return (
-    <header
-      className={`${bgVariants[theme]} text-white md:justify-between md:items-center fixed top-0 left-0 right-0 z-50`}
-    >
-      {/* leftside of topbar */}
-      <div className="flex items-center justify-between p-3">
-        <div className="flex items-center">
-          <div>
-            <Link href={"/"}>
-              <Image
-                src="/logo-prev.png"
-                width={174}
-                height={44}
-                alt="Hellomed logo"
-              />
-            </Link>
-          </div>
+    <header className="sticky top-2.5 z-50 mx-2 md:mx-6 mt-2.5 rounded-[20px] bg-white/85 backdrop-blur-xl shadow-[0_8px_32px_rgba(21,60,85,0.12)] text-hmblue">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 md:px-6">
+        <div className="flex items-center gap-4 min-w-0">
+          <Link href="/" aria-label="HELLOMED home">
+            <Image
+              src="/logo.png"
+              width={220}
+              height={89}
+              alt="HELLOMED logo"
+              className="w-[150px] md:w-[200px] h-auto"
+              priority
+            />
+          </Link>
           <Link
             href={`/${theme}-care`}
-            className="hidden md:block ml-5 font-black text-4xl capitalize"
+            className="hidden lg:block font-semibold text-2xl capitalize tracking-tight"
           >
             {theme} care
           </Link>
         </div>
 
-        {/* right side of topbar */}
-        <div>
-          {/* mobile topbar rightside */}
-          <div className="flex justify-between items-center md:hidden">
-            <Link
-              className={`p-2 mr-2 text-center font-bold text-white rounded-lg ${darkBgVariants[theme]} shadow-lg`}
-              href="/make-appointment"
-            >
-              {" "}
-              BOOK NOW
-            </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/make-appointment"
+            className="hm-btn-primary !px-4 !py-2.5 text-sm md:text-base whitespace-nowrap"
+          >
+            WALK-IN OR BOOK ONLINE
+          </Link>
+          <Link
+            href="/contact"
+            className="hm-btn-secondary !px-4 !py-2.5 text-sm md:text-base whitespace-nowrap hidden sm:inline-flex"
+          >
+            CONTACT US
+          </Link>
+          <div className="md:hidden text-hmblue">
             <HamburgerX setNavOpen={setNavOpen} navOpen={navOpen} />
-          </div>
-
-          {/* desktop topbar rightside */}
-          <div className="hidden md:block">
-            <Link href="/make-appointment">
-              <div
-                className={`p-2 text-lg font-bold text-center rounded-lg ${darkBgVariants[theme]} ${hoverBgVariants[theme]} text-blue`}
-              >
-                WALK-IN OR BOOK ONLINE
-              </div>
-            </Link>
-            <Link href="/contact">
-              <div className="p-2 mt-2 text-center font-bold rounded-lg bg-white text-black">
-                CONTACT US
-              </div>
-            </Link>
           </div>
         </div>
       </div>
 
-      {/* nav items for desktop view */}
-      <div className="hidden md:block static px-2">
+      <div className="hidden md:block px-6 pb-1">
         <DesktopMenu setActive={setActive}>
           {navItems[theme].map((item, i) => (
             <DesktopMenuItem
@@ -105,13 +76,17 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
               setActive={setActive}
               active={active}
               item={item}
-              bgColor={bgVariants[theme]}
+              bgColor="bg-white"
             />
           ))}
+          <div className="py-3">
+            <div className="font-semibold lg:text-lg text-nowrap text-center mr-6 lg:mr-10">
+              <Link href="/insurance-information">Insurance Information</Link>
+            </div>
+          </div>
         </DesktopMenu>
       </div>
 
-      {/* nav items for mobile view */}
       <div className="block md:hidden">
         <MobileMenu setActive={setActive} navOpen={navOpen}>
           {navItems[theme].map((item, i) => (
@@ -124,6 +99,20 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
               item={item}
             />
           ))}
+          <Link
+            href="/insurance-information"
+            className="mt-1 block px-2 py-1 font-semibold rounded"
+            onClick={() => setNavOpen(false)}
+          >
+            Insurance Information
+          </Link>
+          <Link
+            href="/contact"
+            className="mt-1 block px-2 py-1 font-semibold rounded sm:hidden"
+            onClick={() => setNavOpen(false)}
+          >
+            Contact Us
+          </Link>
         </MobileMenu>
       </div>
     </header>

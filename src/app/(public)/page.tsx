@@ -10,6 +10,7 @@ import ReviewsGrid from "@/ui/reviews-grid";
 import { buildHomeStructuredData } from "@/lib/content/structured-data/home";
 import { homeFaqStructuredData } from "@/lib/content/structured-data/home-faq";
 import HomeFaqSection from "@/ui/landing-page/home-faq-section";
+import { fetchNewsItems } from "@/lib/news";
 
 export const metadata: Metadata = {
   title: "Urgent Care in Ann Arbor, MI | HELLOMED",
@@ -59,6 +60,7 @@ export const metadata: Metadata = {
 export default async function LandingPage() {
   const homeStructuredData = await buildHomeStructuredData();
   const locations = await fetchLocations();
+  const newsItems = await fetchNewsItems();
   return (
     <main className={styles.main}> 
       <script 
@@ -77,7 +79,7 @@ export default async function LandingPage() {
             <p className={styles.eyebrow}>Urgent Care Clinic Ann Arbor</p>
 
             <h1 className={styles.heroTitle}>
-              Trusted Urgent & Primary Care in Ann Arbor
+              Walk-In Urgent Care in Ann Arbor
             </h1>
             <p className={styles.heroSubtitle}>
               HELLOMED Walk-in Clinic is a neighborhood-focused clinic dedicated
@@ -186,7 +188,7 @@ export default async function LandingPage() {
               Updates, announcements, and community highlights.
             </p>
             <div className={styles.carouselFrame}>
-              <Carousel />
+              <Carousel items={newsItems} />
             </div>
           </div>
         </div>

@@ -13,9 +13,9 @@ export default function BurnPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Burn",
+  title: "Burn Treatment in Ann Arbor | HELLOMED",
   description: "Burn treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical: "https://www.hello-med.com/urgent-care/acute-conditions/burn",
   },

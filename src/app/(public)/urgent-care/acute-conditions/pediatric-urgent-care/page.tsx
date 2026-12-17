@@ -13,10 +13,10 @@ export default function PediatricUrgentCarePage() {
 }
 
 export const metadata: Metadata = {
-  title: "Pediatric Urgent Care",
+  title: "Pediatric Urgent Care Treatment in Ann Arbor | HELLOMED",
   description:
     "Pediatric urgent care services at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/pediatric-urgent-care",

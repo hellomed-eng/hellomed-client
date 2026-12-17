@@ -1,24 +1,19 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
-// page.tsx here is a client component ("use client"), which can't export
-// `metadata` itself in Next.js. This was previously attempted via a
-// metadata.ts file that was never actually imported anywhere, so /contact
-// was silently inheriting the root layout's generic metadata. Moving it
-// here (a plain server component) is the fix.
 export const metadata: Metadata = {
-  title: "Contact Us | HELLOMED",
-  description:
-    "Contact HELLOMED Walk-In Urgent Clinic in Ann Arbor. Find our locations, phone numbers, and get in touch with our healthcare team.",
-  metadataBase: new URL("https://www.hello-med.com"),
-  alternates: {
-    canonical: "https://www.hello-med.com/contact",
+  title: "Contact HELLOMED Urgent Care in Ann Arbor | HELLOMED",
+  description: "Contact HELLOMED walk-in urgent care in Ann Arbor, MI. Call (734) 210-1122 or email JWHS@hello-med.com. Three locations: Central Campus, North Campus, and inside Meijer.",
+  alternates: { canonical: "https://www.hello-med.com/contact" },
+  openGraph: {
+    title: "Contact HELLOMED Urgent Care in Ann Arbor | HELLOMED",
+    description: "Contact HELLOMED walk-in urgent care in Ann Arbor, MI. Call (734) 210-1122 or email JWHS@hello-med.com. Three locations: Central Campus, North Campus, and inside Meijer.",
+    url: "https://www.hello-med.com/contact",
+    siteName: "HELLOMED Urgent Care",
+    locale: "en_US",
+    type: "website",
   },
 };
 
-export default function ContactLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

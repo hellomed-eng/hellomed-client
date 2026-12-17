@@ -1,44 +1,22 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function UrgentMainBackground() {
+// Clean white hero (approved sample): no background image, photo as a
+// rounded card below the headline. Contents unchanged.
+export default function MainBackground() {
   return (
-    <div className="relative max-h-[calc(100vh-152px)] overflow-hidden">
-      <div className="-m-4">
-        <Image
-          className="brightness-75 blur-sm"
-          src="/urgent-main-bg.jpg"
-          alt="Ann Arbor urgent care clinic"
-          height={4912}
-          width={7360}
-        />
-      </div>
-
-      {/* Container for logo and text */}
-      <div className="absolute grid place-items-center inset-0">
-        <div className="grid justify-items-center w-11/12 text-white">
-          <h1 className="font-black text-center md:mb-8 mt-4 text-2xl md:text-2xl lg:text-5xl">
-              Urgent Care in Ann Arbor You Can Trust
-          </h1>
-          <h2 className="hidden md:block text-center font-black md:text-xl lg:text-2xl">
-            HELLOMED is an Ann Arbor urgent care clinic serving the community's urgent healthcare needs since 2014. Our team of experienced
-            medical professionals is committed to providing comprehensive care
-            to individuals and families. We understand how important it is to
-            have access to quality medical care, which is why we make it our
-            priority to provide the best possible services for our patients.
-            Visit us today and let us be a part of your healthcare experience.
-          </h2>
-
-          {/* Button to scroll down to next section */}
-          <a className="hidden lg:block mt-8" href="#hours">
-            <Image
-              src="/down-arrow.svg"
-              alt="down-arrow icon"
-              height={50}
-              width={50}
-            />
-          </a>
+    <section className="bg-white px-6 pt-14 pb-10 md:pt-20">
+      <div className="max-w-5xl mx-auto text-center grid justify-items-center gap-6">
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">Urgent Care in Ann Arbor You Can Trust</h1>
+        <p className="text-lg md:text-2xl leading-relaxed text-[#6e6e73] max-w-4xl">HELLOMED is an Ann Arbor urgent care clinic serving the community's urgent healthcare needs since 2014. Our team of experienced medical professionals is committed to providing comprehensive care to individuals and families. We understand how important it is to have access to quality medical care, which is why we make it our priority to provide the best possible services for our patients. Visit us today and let us be a part of your healthcare experience.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/make-appointment" className="hm-btn-primary">WALK-IN OR BOOK ONLINE</Link>
+          <Link href="/contact" className="hm-btn-secondary">CONTACT US</Link>
+        </div>
+        <div className="relative w-full max-w-5xl aspect-[16/7] rounded-[28px] overflow-hidden shadow-[0_18px_48px_rgba(21,60,85,0.16)]">
+          <Image src="/urgent-main-bg.jpg" alt="Ann Arbor urgent care clinic" fill priority sizes="(max-width:1024px) 100vw, 1024px" className="object-cover" />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

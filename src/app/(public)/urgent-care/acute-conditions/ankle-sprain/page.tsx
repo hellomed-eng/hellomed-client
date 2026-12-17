@@ -13,9 +13,9 @@ export default function AnkleSprainPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Ankle Sprain",
+  title: "Ankle Sprain Treatment in Ann Arbor | HELLOMED",
   description: "Ankle sprain treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical:
       "https://www.hello-med.com/urgent-care/acute-conditions/ankle-sprain",

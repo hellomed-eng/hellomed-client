@@ -22,7 +22,7 @@ function PrevArrow(props: any) {
         height="32"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="white"
+        stroke="#153C55"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -46,7 +46,7 @@ function NextArrow(props: any) {
         height="32"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="white"
+        stroke="#153C55"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -59,11 +59,11 @@ function NextArrow(props: any) {
 
 const carouselStyles = `
   .slick-dots li button:before {
-    color: white !important;
+    color:#153C55 !important;
     opacity: 0.5;
   }
   .slick-dots li.slick-active button:before {
-    color: white !important;
+    color:#153C55 !important;
     opacity: 1;
   }
 `;
@@ -122,7 +122,7 @@ function CarouselContent({
   const renderCarouselItem = (item: CarouselItem) =>
     item.href ? (
       <Link href={item.href} target="_blank" rel="noopener noreferrer">
-        <div className="bg-white rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer min-w-[600px]">
+        <div className="bg-white rounded-[20px] overflow-hidden shadow-[0_4px_24px_rgba(21,60,85,0.10)] hover:shadow-xl transition-shadow duration-300 cursor-pointer w-full">
           <div className="relative h-[30vh]">
             <Image
               src={item.imageSrc || ""}
@@ -143,7 +143,7 @@ function CarouselContent({
         </div>
       </Link>
     ) : (
-      <div className="bg-white rounded-lg overflow-hidden min-w-[600px]">
+      <div className="bg-white rounded-[20px] overflow-hidden shadow-[0_4px_24px_rgba(21,60,85,0.10)] w-full">
         <div className="relative h-[30vh]">
           <Image
             src={item.imageSrc || ""}
@@ -207,7 +207,7 @@ export default function Carousel({
   items?: CarouselItem[];
   preview?: boolean;
 }) {
-  if (items === undefined) {
+  if (items === undefined || (items.length === 0 && !preview)) {
     return <CarouselWithData />;
   }
   return <CarouselContent items={items} preview={preview} />;

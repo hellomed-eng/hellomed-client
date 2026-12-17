@@ -6,7 +6,7 @@ export default function AcuteConditionsLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="mt-[68px] md:mt-[152px]">
+    <div className="bg-[#f5f5f7]">
       <div className="sm:py-10">{children}</div>
     </div>
   );

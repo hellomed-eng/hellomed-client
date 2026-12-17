@@ -13,9 +13,9 @@ export default function StyePage() {
 }
 
 export const metadata: Metadata = {
-  title: "Stye",
+  title: "Stye Treatment in Ann Arbor | HELLOMED",
   description: "Stye treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical: "https://www.hello-med.com/urgent-care/acute-conditions/stye",
   },

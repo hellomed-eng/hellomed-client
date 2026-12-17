@@ -13,9 +13,9 @@ export default function UTIPage() {
 }
 
 export const metadata: Metadata = {
-  title: "UTI",
+  title: "UTI Treatment in Ann Arbor | HELLOMED",
   description: "UTI treatment at HELLOMED in Ann Arbor, Michigan.",
-  metadataBase: new URL("https://hello-med.com"),
+  metadataBase: new URL("https://www.hello-med.com"),
   alternates: {
     canonical: "https://www.hello-med.com/urgent-care/acute-conditions/uti",
   },

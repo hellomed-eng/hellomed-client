@@ -13,40 +13,40 @@ import {
 export default async function Footer() {
   const locations = await fetchLocations();
   return (
-    <footer className="bg-hmblack text-white py-10">
+    <footer className="bg-[#f5f5f7] text-hmblue py-12 mt-16">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between">
           <div className="mb-6 md:mb-0">
-            <h2 className="text-xl font-bold">HELLOMED</h2>
-            <p className="text-gray-400">Medical attention you can rely on.</p>
+            <Image src="/logo.png" alt="HELLOMED logo" width={220} height={89} className="w-[200px] h-auto mb-2" />
+            <p className="text-[#6e6e73]">Medical attention you can rely on.</p>
           </div>
           <div className="mb-6 md:mb-0">
             <h3 className="text-lg font-semibold">Quick Links</h3>
-            <ul className="mt-2 space-y-2 text-gray-400">
+            <ul className="mt-2 space-y-2 text-[#6e6e73]">
               <li>
-                <Link href="/make-appointment" className="hover:text-white">
+                <Link href="/make-appointment" className="hover:text-hmred">
                   Make an appointment
                 </Link>
               </li>
               <li>
-                <Link href="/locations" className="hover:text-white">
+                <Link href="/locations" className="hover:text-hmred">
                   Locations
                 </Link>
               </li>
               <li>
-                <Link href="/urgent-care" className="hover:text-white">
+                <Link href="/urgent-care" className="hover:text-hmred">
                   Urgent care
                 </Link>
               </li>
               <li>
-                <Link href="/primary-care" className="hover:text-white">
+                <Link href="/primary-care" className="hover:text-hmred">
                   Primary care
                 </Link>
               </li>
               <li>
                 <Link
                   href="/immigration-medical-exam"
-                  className="hover:text-white"
+                  className="hover:text-hmred"
                 >
                   Immigration medical exam
                 </Link>
@@ -54,24 +54,24 @@ export default async function Footer() {
               <li>
                 <Link
                   href="/insurance-information"
-                  className="hover:text-white"
+                  className="hover:text-hmred"
                 >
                   Insurance information
                 </Link>
               </li>
               <li>
-                <Link href="/future-employee" className="hover:text-white">
+                <Link href="/future-employee" className="hover:text-hmred">
                   Careers
                 </Link>
               </li>
               
               <li>
-                <Link href="/privacy-policy" className="hover:text-white">
+                <Link href="/privacy-policy" className="hover:text-hmred">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/sms-terms" className="hover:text-white">
+                <Link href="/sms-terms" className="hover:text-hmred">
                   SMS Terms
                 </Link>
               </li>
@@ -79,7 +79,7 @@ export default async function Footer() {
           </div>
           <div className="mb-6 md:mb-0">
             <h3 className="text-lg font-semibold">Contact Us</h3>
-            <ul className="mt-2 space-y-2 text-gray-400">
+            <ul className="mt-2 space-y-2 text-[#6e6e73]">
               <li>(734) 210-1122</li>
               <li>JWHS@hello-med.com</li>
             </ul>
@@ -89,7 +89,7 @@ export default async function Footer() {
             <div className="flex mt-2 space-x-4">
               <a
                href="https://www.instagram.com/hellomedclinic/"
-                className="text-gray-400 hover:text-white"
+                className="text-[#6e6e73] hover:text-hmred"
                 aria-label="HELLOMED on Instagram"
               >
               
@@ -105,7 +105,7 @@ export default async function Footer() {
               </a>
               <a
                 href="https://www.facebook.com/hellomedclinic/"
-                className="text-gray-400 hover:text-white"
+                className="text-[#6e6e73] hover:text-hmred"
                 aria-label="HELLOMED on Facebook"
                >
                 <svg
@@ -116,7 +116,7 @@ export default async function Footer() {
                   <path d="M22.23 0H1.77C.79 0 0 .78 0 1.77v20.46C0 23.22.79 24 1.77 24h11.03v-8.62H9.69V10.5h3.12V7.89c0-3.1 1.9-4.79 4.67-4.79 1.33 0 2.46.1 2.79.14v3.24h-1.91c-1.5 0-1.8.71-1.8 1.76v2.3h3.59l-.47 3.88h-3.12V24h6.12c.98 0 1.77-.78 1.77-1.77V1.77C24 .78 23.22 0 22.23 0z" />
                 </svg>
               </a>
-              {/* <a href="#" className="text-gray-400 hover:text-white">
+              {/* <a href="#" className="text-[#6e6e73] hover:text-hmred">
                 <svg
                   fill="currentColor"
                   className="w-6 h-6"
@@ -125,7 +125,7 @@ export default async function Footer() {
                   <path d="M24 4.56v14.88A4.56 4.56 0 0 1 19.44 24H4.56A4.56 4.56 0 0 1 0 19.44V4.56A4.56 4.56 0 0 1 4.56 0h14.88A4.56 4.56 0 0 1 24 4.56zM9.54 18.6V9.54H6.6v9.06h2.94zM8.07 8.29a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48zm10.53 10.31h-2.93v-4.5c0-1.08-.02-2.46-1.49-2.46-1.49 0-1.72 1.16-1.72 2.36v4.6H9.54V9.54h2.81v1.23h.04c.39-.74 1.34-1.52 2.76-1.52 2.95 0 3.5 1.94 3.5 4.46v5.89z" />
                 </svg>
               </a>
-              <a href="#" className="text-gray-400 hover:text-white">
+              <a href="#" className="text-[#6e6e73] hover:text-hmred">
                 <svg
                   fill="currentColor"
                   className="w-6 h-6"
@@ -137,18 +137,18 @@ export default async function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-10 border-t border-gray-800 pt-8">
+        <div className="mt-10 border-t border-gray-300 pt-8">
           <h3 className="text-lg font-semibold">Our Locations</h3>
           <div className="mt-4 grid gap-6 md:grid-cols-3">
             {clinicLocations.map((clinic) => (
               <div key={clinic.slug}>
                 <Link
                   href={`/locations/${clinic.slug}`}
-                  className="font-semibold hover:text-white"
+                  className="font-semibold hover:text-hmred"
                 >
                   {clinic.name}
                 </Link>
-                <p className="mt-1 text-gray-400">
+                <p className="mt-1 text-[#6e6e73]">
                   {clinic.streetAddress}
                   {clinic.addressLine2 ? `, ${clinic.addressLine2}` : ""}
                   <br />
@@ -157,12 +157,12 @@ export default async function Footer() {
                 <p className="mt-1">
                   <a
                     href={`tel:${clinic.phoneE164}`}
-                    className="text-gray-400 hover:text-white"
+                    className="text-[#6e6e73] hover:text-hmred"
                   >
                     {clinic.phoneDisplay}
                   </a>
                 </p>
-                <p className="mt-1 text-sm text-gray-400">
+                <p className="mt-1 text-sm text-[#6e6e73]">
                   {(() => {
                     const location = matchLocation(
                       locations,
@@ -176,7 +176,7 @@ export default async function Footer() {
           </div>
         </div>
         <div className="text-center mt-8">
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-[#6e6e73]">
             &copy; HELLOMED {new Date().getFullYear()}. All rights reserved.
           </p>
         </div>
