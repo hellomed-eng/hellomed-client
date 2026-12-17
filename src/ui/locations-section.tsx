@@ -5,7 +5,7 @@ import Link from "next/link";
 const locations = [
   {
     name: "Immigration Medical Exam",
-    imageUrl: "/immigration-medical-exam-uscis.jpg",
+    imageUrl: "/sample-immigration.svg",
     mapUrl: "",
     internalUrl: "/immigration-medical-exam",
     appointmentUrl:
@@ -56,12 +56,12 @@ const locations = [
   },
   {
     name: "Telemedicine",
-    imageUrl: "/telemedicine-location.jpg",
+    imageUrl: "/sample-telemed.svg",
     mapUrl: "",
     internalUrl: "/urgent-care/telemedicine",
     appointmentUrl:
       "https://calendar.google.com/calendar/u/0/appointments/AcZssZ1x0Q-g6WSa_xtiFrXkbd5fX9M-JQxk5aoiUGk=",
-    alt: "best urgent care Ann Arbor",
+    alt: "Telemedicine visit with a HELLOMED doctor",
   },
  
 ];

@@ -53,7 +53,7 @@ export default function ImmigrationMedicalExamPage() {
       />
       <div className="w-full h-[20vh] sm:h-[30vh] md:h-[40vh] lg:h-[45vh] xl:h-[50vh] relative">
         <Image
-          src="/immigration-medical-exam-uscis.jpg"
+          src="/sample-immigration.svg"
           alt="immigration medical exam"
           layout="fill"
           objectFit="cover"

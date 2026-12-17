@@ -112,8 +112,8 @@ export default async function LandingPage() {
           <div className={styles.heroCollage} aria-label="Inside HELLOMED">
             <div className={styles.collageMain}>
               <Image
-                src="/landing-img.webp"
-                alt="HELLOMED clinic front desk"
+                src="/sample-urgent.svg"
+                alt="A HELLOMED clinician listening to a patient with a stethoscope in an Ann Arbor urgent care clinic"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -122,8 +122,8 @@ export default async function LandingPage() {
             </div>
             <div className={`${styles.collageSmall} ${styles.collageImmigration}`}>
               <Image
-                src="/immigration-medical-exam-uscis.jpg"
-                alt="Immigration medical exam at HELLOMED"
+                src="/sample-hero.svg"
+                alt="A calm, bright HELLOMED walk-in clinic reception and waiting area in Ann Arbor"
                 fill
                 sizes="(max-width: 1024px) 45vw, 22vw"
                 className={styles.heroImage}
@@ -131,8 +131,8 @@ export default async function LandingPage() {
             </div>
             <div className={`${styles.collageSmall} ${styles.collageTelemedicine}`}>
               <Image
-                src="/telemedicine-location.jpg"
-                alt="Telemedicine visit with HELLOMED"
+                src="/sample-telemed.svg"
+                alt="A patient at home on a telemedicine video call with a HELLOMED doctor"
                 fill
                 sizes="(max-width: 1024px) 45vw, 22vw"
                 className={styles.heroImage}
