@@ -1,4 +1,3 @@
-import PlusSign from "@/ui/urgent-care/plus-sign";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -35,42 +34,55 @@ const primaryServices = [
   },
 ];
 
+// Sample redesign: left-aligned pill header; white cards with the photo on
+// top (rounded-28) and the service name below it, left-aligned — no dark
+// overlay, no centered text. Names, hrefs and images unchanged.
 export default function PrimaryServicesSection() {
   return (
-    <div className="grid justify-center justify-items-center pt-14 md:pt-20 gap-y-4 md:gap-y-6 bg-[#f5f5f7] pb-14">
-      <PlusSign />
-      <strong className="hm-section-title">
-        Services
-      </strong>
-      <p className="hm-section-sub">
-        Providing Quality Healthcare
-      </p>
+    <section className="bg-[#f5f5f7] py-14 md:py-20">
+      <div className="hm-wrap mx-auto w-full max-w-7xl px-6 text-left">
+        <span className="hm-pill inline-flex items-center gap-2 rounded-full border border-[#AD1F23]/25 bg-white px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#AD1F23]">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#AD1F23]" />
+          Services
+        </span>
+        <h2 className="hm-section-title mt-4 text-left text-4xl md:text-5xl font-semibold leading-[1.08] tracking-tight text-[#153C55]">
+          Providing Quality Healthcare
+        </h2>
 
-      {/* Grid for services */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 p-4 md:gap-6 md:p-6 max-w-7xl mx-auto">
-        {primaryServices.map(({ name, src, href }) => (
-          <Link
-            key={name}
-            href={href}
-            className="block relative rounded-[20px] overflow-hidden shadow-[0_4px_24px_rgba(21,60,85,0.10)] group"
-          >
-            <div className="aspect-square relative">
-              <Image
-                src={src}
-                alt={name}
-                width={400}
-                height={400}
-                className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black bg-opacity-30 transition-opacity duration-300 group-hover:bg-opacity-60 flex items-center justify-center">
-                <p className="text-white text-center text-lg md:text-xl lg:text-2xl font-semibold px-2">
-                  {name}
-                </p>
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {primaryServices.map(({ name, src, href }) => (
+            <Link
+              key={name}
+              href={href}
+              className="group block rounded-[28px] bg-white p-3 shadow-[0_4px_24px_rgba(21,60,85,0.10)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(21,60,85,0.16)]"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[28px]">
+                <Image
+                  src={src}
+                  alt={name}
+                  fill
+                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 400px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
-            </div>
-          </Link>
-        ))}
+              <div className="px-3 pt-5 pb-3 text-left">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-[#153C55]">
+                  {name}
+                </h3>
+                <span className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#AD1F23]">
+                  Explore
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

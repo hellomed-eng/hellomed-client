@@ -49,22 +49,22 @@ export default function Breadcrumbs() {
     ],
   };
   return (
-    <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-6 pt-6">
+    <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-6 pt-6 text-left">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-[#6e6e73]">
+      <ol className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border border-black/5 bg-white px-4 py-2 text-sm text-[#6e6e73] shadow-[0_2px_12px_rgba(21,60,85,0.06)]">
         <li>
-          <Link href="/" className="hover:text-hmred">Home</Link>
+          <Link href="/" className="rounded-full px-1 transition hover:text-hmred">Home</Link>
         </li>
         {items.map((item, i) => (
           <li key={item.href} className="flex items-center gap-1.5">
             <span aria-hidden="true">›</span>
             {i === items.length - 1 ? (
-              <span aria-current="page" className="font-semibold text-hmblue">{item.name}</span>
+              <span aria-current="page" className="rounded-full bg-[#f5f5f7] px-2.5 py-0.5 font-semibold text-hmblue">{item.name}</span>
             ) : (
-              <Link href={item.href} className="hover:text-hmred">{item.name}</Link>
+              <Link href={item.href} className="rounded-full px-1 transition hover:text-hmred">{item.name}</Link>
             )}
           </li>
         ))}

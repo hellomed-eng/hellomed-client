@@ -74,9 +74,9 @@ export default function LocationsSection({
   appointmentLinks = false,
 }: LocationsSectionProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
       {locations.map((location, index) => (
-        <div key={index} className="flex flex-col p-5">
+        <div key={index} className="flex flex-col text-left">
           <LocationCard
             name={location.name}
             imageUrl={location.imageUrl}
@@ -91,18 +91,18 @@ export default function LocationsSection({
           />
           {appointmentLinks &&
             (location.appointmentUrl ? (
-              <div className="flex justify-center items-center mt-4">
+              <div className="flex justify-start items-center mt-4 px-1">
                 <Link
                   href={location.appointmentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 border border-transparent rounded-full bg-hmred font-semibold text-white hover:bg-opacity-90 hover:scale-105 transition-all duration-200 ease-in-out"
+                  className="inline-flex items-center rounded-full bg-hmred px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(173,31,35,0.25)] transition hover:bg-hmblue"
                 >
                   Book Appointment
                 </Link>
               </div>
             ) : (
-              <p className="mt-5 text-center text-blue-600 ">Coming Soon</p>
+              <p className="mt-4 px-1 text-left text-sm font-medium text-hmblue">Coming Soon</p>
             ))}
         </div>
       ))}

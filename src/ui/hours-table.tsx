@@ -67,7 +67,7 @@ export default function HoursTable({
     return <div>{error}</div>;
   }
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <div className="grid grid-cols-1 items-start gap-6 text-left lg:grid-cols-3">
       {locations.map(
         ({
           code,
@@ -86,20 +86,20 @@ export default function HoursTable({
           lunch_break,
           open,
         }) => (
-          <div key={code} className="bg-white rounded-[20px] overflow-hidden shadow-[0_4px_24px_rgba(21,60,85,0.08)]">
+          <div key={code} className="overflow-hidden rounded-[28px] bg-white text-left shadow-[0_4px_24px_rgba(21,60,85,0.08)]">
             {/* Always-visible clinic hours (approved sample): full week for
                 every location, server-rendered from the admin Change Hours
                 API — no tap/accordion needed to see hours. */}
-            <div className="bg-hmblue text-white p-4 w-full md:text-xl">
+            <div className="w-full bg-hmblue p-5 text-left text-white md:p-6 md:text-xl">
               {/* Explicit white: global heading color otherwise overrides
                   the inherited header color, leaving clinic names dark
                   navy on the navy header (address stayed readable). */}
-              <h3 className="font-bold text-white" style={{ color: "#fff" }}>{title}</h3>
+              <h3 className="font-semibold leading-snug tracking-tight text-white" style={{ color: "#fff" }}>{title}</h3>
               {address ? <p className="text-sm font-normal text-white/90 mt-1" style={{ color: "rgba(255,255,255,0.92)" }}>{address}</p> : null}
             </div>
             <div className="bg-transparent">
                   {!open ? (
-                    <div className="text-center p-4 bg-red-100 text-red-800">
+                    <div className="m-5 rounded-[20px] bg-red-50 p-5 text-left text-red-800">
                       <p className="font-bold text-lg">Closed</p>
                       <p>Coming soon</p>
                     </div>
@@ -108,7 +108,7 @@ export default function HoursTable({
                       {/* Table is displayed unless holiday is ongoing */}
                       {getHolidayStatus(holiday_start, holiday_end) !==
                         HolidayStatus.Ongoing && (
-                        <Table className="font-semibold mt-2 md:text-lg">
+                        <Table className="mt-1 text-[15px] md:text-base">
                           <TableBody>
                             {[
                               { day: "Mon", hours: mon },
@@ -120,11 +120,11 @@ export default function HoursTable({
                               { day: "Sun", hours: sun },
                               { day: "Lunch Break", hours: lunch_break },
                             ].map(({ day, hours }) => (
-                              <TableRow key={day}>
-                                <TableCell className="w-1/2 text-left">
+                              <TableRow key={day} className="border-black/5 hover:bg-transparent">
+                                <TableCell className="w-1/2 px-5 py-3 text-left font-medium text-hmblue md:px-6">
                                   {day}
                                 </TableCell>
-                                <TableCell className="w-1/2 text-right">
+                                <TableCell className="w-1/2 px-5 py-3 text-right text-[#3a3a3c] md:px-6">
                                   {hours ? hours : "Closed"}
                                 </TableCell>
                               </TableRow>
@@ -136,7 +136,7 @@ export default function HoursTable({
                       {/* Upcoming holiday message is displayed with the table */}
                       {getHolidayStatus(holiday_start, holiday_end) ===
                         HolidayStatus.Upcoming && (
-                        <div className="text-center rounded-lg mt-4 p-4 bg-red-100 text-red-800">
+                        <div className="mx-5 mb-5 mt-4 rounded-[20px] bg-red-50 p-5 text-left text-red-800">
                           <p className="font-bold text-lg">Upcoming Holiday</p>
                           <p>
                             {formatDate(holiday_start, "MMM dd yyyy")} -{" "}
@@ -149,7 +149,7 @@ export default function HoursTable({
                       {/* Ongoing holiday message is displayed without the table */}
                       {getHolidayStatus(holiday_start, holiday_end) ===
                         HolidayStatus.Ongoing && (
-                        <div className="text-center p-4 bg-red-100 text-red-800">
+                        <div className="m-5 rounded-[20px] bg-red-50 p-5 text-left text-red-800">
                           <p className="font-bold text-lg">Closed</p>
                           <p>
                             {formatDate(holiday_start, "MMM dd yyyy")} -{" "}
@@ -172,7 +172,7 @@ export default function HoursTable({
         );
         return (
           isBefore(now, openingDate) && (
-            <div className="bg-red-100 rounded-lg text-center font-bold p-4">
+            <div className="rounded-[28px] bg-red-50 p-6 text-left font-bold text-red-800">
               <p>HELLOMED South is opening on May 12th!</p>
             </div>
           )
