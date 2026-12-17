@@ -38,7 +38,7 @@ export default async function Footer() {
 
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="mb-6 md:mb-0">
-            <Image src="/logo.png" alt="HELLOMED logo" width={260} height={105} className="w-[240px] h-auto mb-3" />
+            <Image src="/logo.svg" alt="HELLOMED logo" width={694} height={142} unoptimized className="w-[230px] h-auto mb-3" />
             <p className="text-[#6e6e73]">Medical attention you can rely on. Walk-in urgent care and primary care in Ann Arbor, Michigan, since 2014.</p>
           </div>
           <div className="mb-6 md:mb-0">

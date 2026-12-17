@@ -27,7 +27,7 @@ export default function LandingNavbar() {
       <div className={styles.navInner}>
         <Link href="/" className={styles.brand} aria-label="HELLOMED Walk-In Clinic — urgent care in Ann Arbor, home">
           <span className={styles.brandLogo}>
-            <Image src="/logo.png" alt="HELLOMED Walk-In Clinic logo" fill />
+            <Image src="/logo.svg" alt="HELLOMED Walk-In Clinic logo" fill unoptimized priority />
           </span>
         </Link>
         <div className={styles.navActions}>
