@@ -15,6 +15,10 @@ import HomeLocations from "@/ui/landing-page/home-locations";
 // What's new (admin Manage Carousel), FAQ, navy closing panel (in footer).
 // Hours come from the admin "Change hours" locations API via @/lib/hours.
 
+// Regenerate every 5 minutes so admin "Change hours" edits (incl. holiday
+// closures) reach the landing page promptly; cards also refresh on mount.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Urgent Care in Ann Arbor, MI | HELLOMED Walk-In Clinic",
   description:

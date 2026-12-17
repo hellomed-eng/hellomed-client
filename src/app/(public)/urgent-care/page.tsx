@@ -12,7 +12,7 @@ import { urgentNavBarItems } from "@/lib/content/navbar-items";
 
 // Hours come from the locations API (admin "Change hours" page); revalidate
 // hourly so the server-rendered hours stay current without a deploy.
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Urgent Care in Ann Arbor, MI | HELLOMED",

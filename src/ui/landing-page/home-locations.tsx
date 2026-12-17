@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./home-locations.module.css";
 import type { LocationInfo } from "@/lib/types/locations";
+import { holidayNotice } from "@/lib/holiday";
+import { getLocationsInfo } from "@/apis/locations";
 
 // Location cards exactly as the approved sample: tag, name, address, phone,
 // live open-now status (America/Detroit), full-week hours table from the
@@ -75,6 +77,9 @@ function lunchRange(hours: LocationInfo, dayIdx: number): [number, number] | nul
 
 function status(hours: LocationInfo | null, now: Date | null) {
   if (!hours || !now) return { label: "Checking hours…", note: "", tone: "closed" };
+  const holiday = holidayNotice(hours, now);
+  if (holiday?.state === "ongoing")
+    return { label: "Closed for the holiday", note: holiday.rangeLabel, tone: "closed" };
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Detroit", weekday: "short", hour: "numeric", minute: "numeric", hour12: false,
   }).formatToParts(now);
@@ -103,8 +108,26 @@ function status(hours: LocationInfo | null, now: Date | null) {
   return { label: "Closed now", note: nextOpen(), tone: "closed" };
 }
 
-export default function HomeLocations({ clinics }: { clinics: HomeClinic[] }) {
+export default function HomeLocations({ clinics: initialClinics }: { clinics: HomeClinic[] }) {
+  const [clinics, setClinics] = useState(initialClinics);
   const [now, setNow] = useState<Date | null>(null);
+  // Refresh from the locations API on mount so admin "Change hours" edits
+  // (including holiday closures) show immediately, not only after ISR.
+  useEffect(() => {
+    let cancelled = false;
+    getLocationsInfo()
+      .then((locations) => {
+        if (cancelled || !Array.isArray(locations)) return;
+        setClinics((prev) =>
+          prev.map((clinic) => {
+            const fresh = locations.find((l) => l.code === clinic.hours?.code);
+            return fresh ? { ...clinic, hours: fresh } : clinic;
+          })
+        );
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
   useEffect(() => {
     setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 60000);
@@ -120,6 +143,8 @@ export default function HomeLocations({ clinics }: { clinics: HomeClinic[] }) {
       {clinics.map((clinic) => {
         const meta = META[clinic.slug];
         const st = status(clinic.hours, now);
+        // Server-rendered too (now ?? new Date()) so the notice is in initial HTML.
+        const holiday = holidayNotice(clinic.hours, now ?? new Date());
         return (
           <article key={clinic.slug} className={styles.card}>
             <p className={styles.tag}>{meta?.tag}</p>
@@ -130,6 +155,22 @@ export default function HomeLocations({ clinics }: { clinics: HomeClinic[] }) {
               <span className={styles.dot} />{st.label}
             </p>
             {st.note ? <p className={styles.statusNote}>{st.note}</p> : null}
+            {holiday ? (
+              <div className={styles.holiday} role="note">
+                <p className={styles.holidayTitle}>
+                  {holiday.state === "ongoing"
+                    ? "Closed for the holiday"
+                    : "Upcoming holiday closure"}
+                  {" · "}
+                  {holiday.rangeLabel}
+                </p>
+                {holiday.message ? (
+                  <p className={styles.holidayMessage}>
+                    {holiday.message}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
             {clinic.hours ? (
               <table className={styles.hours}>
                 <tbody>

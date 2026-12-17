@@ -81,7 +81,7 @@ const FALLBACK_LOCATIONS: LocationInfo[] = [
 export async function fetchLocations(): Promise<LocationInfo[]> {
   try {
     const response = await fetch(`${API_BASE_URL}locations/`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
     });
     if (!response.ok) return FALLBACK_LOCATIONS;
     const data = (await response.json()) as LocationInfo[];
