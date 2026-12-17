@@ -15,19 +15,22 @@ export default function AcuteConditionsText({
   questionsAndAnswers,
 }: ConditionInfoProps) {
   return (
-    <div className="bg-white shadow-[0_4px_24px_rgba(21,60,85,0.08)] rounded-[24px] p-6 md:p-10 my-6 max-w-3xl lg:max-w-screen-lg mx-auto">
-      <h1 className="text-3xl lg:text-5xl font-semibold mb-4">
+    <div className="mx-auto my-8 max-w-4xl rounded-[28px] bg-white p-7 text-left shadow-[0_4px_24px_rgba(21,60,85,0.08)] md:p-12">
+      <span className="inline-flex items-center rounded-full bg-[#f5f5f7] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-hmblue">
+        Acute Conditions
+      </span>
+      <h1 className="mb-4 mt-5 text-3xl font-semibold tracking-tight text-hmblue lg:text-5xl">
         {diseaseName}
       </h1>
-      <p className="text-gray-700 mb-6 lg:text-2xl">{description}</p>
+      <p className="mb-2 max-w-3xl leading-relaxed text-[#3a3a3c] lg:text-xl">{description}</p>
 
-      <div className="space-y-6">
+      <div className="mt-8">
         {questionsAndAnswers.map((qa, index) => (
-          <div key={index}>
-            <h2 className="text-xl lg:text-2xl font-semibold mb-2">
+          <div key={index} className="border-t border-black/10 py-6 text-left last:pb-0 md:py-7">
+            <h2 className="mb-2 text-xl font-semibold tracking-tight text-hmblue lg:text-2xl">
               {qa.question}
             </h2>
-            <p className="text-gray-600 whitespace-pre-line lg:text-xl">
+            <p className="max-w-3xl whitespace-pre-line leading-relaxed text-[#6e6e73] lg:text-lg">
               {qa.answer}
             </p>
           </div>

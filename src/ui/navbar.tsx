@@ -15,9 +15,10 @@ import {
   MobileMenuItem,
 } from "@/ui/navbar-components";
 
-// Clean modern glass navigation (approved redesign sample). Same menu
-// contents/links as before; one booking CTA ("Walk-in or Book Online")
-// plus Contact — no duplicate "Book Now".
+// Sample redesign: radius-24 glass bar with a larger (240px desktop) logo.
+// Same menu contents/links as before, including Insurance Information and
+// the mobile menu; one booking CTA ("Walk-in or Book Online") plus
+// Contact — no duplicate "Book Now".
 export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
   const [navOpen, setNavOpen] = useState(false);
   const [active, setActive] = useState(null);
@@ -28,16 +29,16 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
   };
 
   return (
-    <header className="sticky top-2.5 z-50 mx-2 md:mx-6 mt-2.5 rounded-[20px] bg-white/85 backdrop-blur-xl shadow-[0_8px_32px_rgba(21,60,85,0.12)] text-hmblue">
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 md:px-6">
+    <header className="sticky top-2.5 z-50 mx-2 md:mx-6 mt-2.5 rounded-[24px] border border-white/60 bg-white/80 backdrop-blur-2xl shadow-[0_8px_32px_rgba(21,60,85,0.12)] text-hmblue">
+      <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-6">
         <div className="flex items-center gap-4 min-w-0">
           <Link href="/" aria-label="HELLOMED home">
             <Image
               src="/logo.png"
-              width={220}
-              height={89}
+              width={240}
+              height={97}
               alt="HELLOMED logo"
-              className="w-[150px] md:w-[200px] h-auto"
+              className="w-[150px] sm:w-[180px] md:w-[240px] h-auto"
               priority
             />
           </Link>
@@ -54,13 +55,13 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
             href="/make-appointment"
             className="hm-btn-primary !px-4 !py-2.5 text-sm md:text-base whitespace-nowrap"
           >
-            WALK-IN OR BOOK ONLINE
+            Walk-in or Book Online
           </Link>
           <Link
             href="/contact"
             className="hm-btn-secondary !px-4 !py-2.5 text-sm md:text-base whitespace-nowrap hidden sm:inline-flex"
           >
-            CONTACT US
+            Contact Us
           </Link>
           <div className="md:hidden text-hmblue">
             <HamburgerX setNavOpen={setNavOpen} navOpen={navOpen} />

@@ -94,12 +94,12 @@ export default function ClinicHours({
   }, [matchKey]);
 
   if (status === "loading") {
-    return <p className="text-gray-500">Loading today&apos;s hours…</p>;
+    return <p className="text-left text-[#6e6e73]">Loading today&apos;s hours…</p>;
   }
 
   if (status === "error" || !location) {
     return (
-      <p className="text-gray-700">
+      <p className="text-left leading-relaxed text-[#3a3a3c]">
         Hours are temporarily unavailable. Please call{" "}
         <a href={`tel:${phoneE164}`} className="font-semibold text-hmblue underline">
           {phoneDisplay}
@@ -111,7 +111,7 @@ export default function ClinicHours({
 
   if (!location.open) {
     return (
-      <div className="rounded-lg bg-red-100 p-4 text-red-800">
+      <div className="rounded-[20px] bg-red-50 p-5 text-left text-red-800">
         <p className="font-bold">Temporarily closed</p>
         <p>Please visit one of our other clinics.</p>
       </div>
@@ -122,9 +122,9 @@ export default function ClinicHours({
   const todayIndex = (toZonedTime(new Date(), "America/New_York").getDay() + 6) % 7;
 
   return (
-    <div>
+    <div className="text-left">
       {holiday !== "none" && (
-        <div className="mb-4 rounded-lg bg-red-100 p-4 text-red-800">
+        <div className="mb-5 rounded-[20px] bg-red-50 p-5 text-left text-red-800">
           <p className="font-bold">
             {holiday === "ongoing" ? "Closed for the holiday" : "Upcoming holiday"}
           </p>
@@ -146,28 +146,28 @@ export default function ClinicHours({
               return (
                 <tr
                   key={key}
-                  className={`border-b border-gray-100 ${
-                    isToday ? "bg-hmpink font-bold" : ""
+                  className={`border-b border-black/5 ${
+                    isToday ? "bg-[#f5f5f7] font-bold" : ""
                   }`}
                 >
-                  <th scope="row" className="py-2 pr-4 font-medium">
+                  <th scope="row" className="py-3 pl-3 pr-4 text-left font-medium text-hmblue">
                     {label}
                     {isToday && (
-                      <span className="ml-2 text-xs font-semibold uppercase text-hmred">
+                      <span className="ml-2 inline-flex items-center rounded-full bg-hmred/10 px-2.5 py-0.5 align-middle text-[11px] font-semibold uppercase tracking-wide text-hmred">
                         Today
                       </span>
                     )}
                   </th>
-                  <td className="py-2 text-right">{hours || "Closed"}</td>
+                  <td className="py-3 pl-4 pr-3 text-right text-[#3a3a3c]">{hours || "Closed"}</td>
                 </tr>
               );
             })}
             {location.lunch_break && (
               <tr>
-                <th scope="row" className="py-2 pr-4 font-medium text-gray-600">
+                <th scope="row" className="py-3 pl-3 pr-4 text-left font-medium text-[#6e6e73]">
                   Lunch break
                 </th>
-                <td className="py-2 text-right text-gray-600">
+                <td className="py-3 pl-4 pr-3 text-right text-[#6e6e73]">
                   {location.lunch_break}
                 </td>
               </tr>

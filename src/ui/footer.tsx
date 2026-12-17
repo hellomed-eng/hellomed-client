@@ -13,11 +13,34 @@ import {
 export default async function Footer() {
   const locations = await fetchLocations();
   return (
-    <footer className="bg-[#f5f5f7] text-hmblue py-12 mt-16">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between">
+    <footer className="bg-white text-hmblue pt-16 pb-14 mt-8">
+      <div className="hm-wrap">
+        {/* Closing panel */}
+        <div className="hm-closing mb-16">
+          <p className="hm-pill mb-5">Walk-ins welcome</p>
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-none">
+            3 locations. 1 hello.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-white/80">
+            Care that says hello — walk in, or book online at the Ann Arbor
+            clinic nearest you.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/make-appointment" className="hm-btn-primary">
+              Walk-in or Book Online
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="mb-6 md:mb-0">
-            <Image src="/logo.png" alt="HELLOMED logo" width={220} height={89} className="w-[200px] h-auto mb-2" />
+            <Image src="/logo.png" alt="HELLOMED logo" width={260} height={105} className="w-[240px] h-auto mb-3" />
             <p className="text-[#6e6e73]">Medical attention you can rely on.</p>
           </div>
           <div className="mb-6 md:mb-0">
@@ -137,9 +160,9 @@ export default async function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-10 border-t border-gray-300 pt-8">
+        <div className="mt-14 border-t border-[#153C55]/10 pt-10">
           <h3 className="text-lg font-semibold">Our Locations</h3>
-          <div className="mt-4 grid gap-6 md:grid-cols-3">
+          <div className="mt-5 grid gap-8 md:grid-cols-3">
             {clinicLocations.map((clinic) => (
               <div key={clinic.slug}>
                 <Link
@@ -175,7 +198,7 @@ export default async function Footer() {
             ))}
           </div>
         </div>
-        <div className="text-center mt-8">
+        <div className="text-left mt-12">
           <p className="text-sm text-[#6e6e73]">
             &copy; HELLOMED {new Date().getFullYear()}. All rights reserved.
           </p>

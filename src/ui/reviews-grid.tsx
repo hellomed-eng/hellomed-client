@@ -41,14 +41,14 @@ const reviewItems: ReviewItem[] = [
 
 export default function ReviewsGrid() {
   return (
-    <div className="px-6 w-full">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="w-full text-left">
+      <div className="grid grid-cols-1 gap-5 text-left md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {reviewItems.map((item, index) => (
           <div
             key={index}
-            className="border border-gray-300 rounded-lg bg-white shadow-md p-6 flex flex-col space-y-4 h-full"
+            className="flex h-full flex-col space-y-4 rounded-[28px] border border-black/5 bg-white p-7 text-left shadow-[0_4px_24px_rgba(21,60,85,0.08)]"
           >
-            <div className="flex space-x-1">
+            <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((_, i) => (
                 <Image
                   key={i}
@@ -60,10 +60,10 @@ export default function ReviewsGrid() {
                 />
               ))}
             </div>
-            <p className="text-gray-700 text-sm md:text-base lg:text-lg flex-grow">
+            <p className="flex-grow text-sm leading-relaxed text-[#3a3a3c] md:text-base">
               {item.review}
             </p>
-            <p className="text-gray-900 font-semibold text-right mt-auto">
+            <p className="mt-auto pt-2 text-left font-semibold text-hmblue">
               {item.name}
             </p>
           </div>

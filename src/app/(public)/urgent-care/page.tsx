@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import UrgentMainBackground from "@/ui/urgent-care/main-background";
 import UrgentServicesSection from "@/ui/urgent-care/services-section";
 import ReviewsGrid from "@/ui/reviews-grid";
-import PlusSign from "@/ui/urgent-care/plus-sign";
 import LocationsSection from "@/ui/locations-section";
 import HoursTable from "@/ui/hours-table";
 import FaqSection from "@/ui/urgent-care/faq-section";
@@ -23,6 +22,23 @@ export const metadata: Metadata = {
   },
 };
 
+// Sample redesign: left-aligned pill section header (replaces the centered
+// PlusSign + <strong> headers). Uses the shared .hm-pill / .hm-section-title
+// utilities with Tailwind fallbacks.
+function SectionHeader({ pill, title }: { pill: string; title: string }) {
+  return (
+    <div className="text-left">
+      <span className="hm-pill inline-flex items-center gap-2 rounded-full border border-[#AD1F23]/25 bg-[#AD1F23]/5 px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#AD1F23]">
+        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#AD1F23]" />
+        {pill}
+      </span>
+      <h2 className="hm-section-title mt-4 text-left text-4xl md:text-5xl font-semibold leading-[1.08] tracking-tight text-[#153C55]">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
 export default async function UrgentHome() {
   // Fetched on the server so clinic hours are in the initial HTML for
   // crawlers/AI fetchers; HoursTable still refreshes on mount.
@@ -36,55 +52,46 @@ export default async function UrgentHome() {
           __html: JSON.stringify(urgentCareFaqStructuredData),
         }}
       />
-      {/* Main background image */}
+      {/* Hero */}
       <UrgentMainBackground />
 
-
-      {/* Services Section */}
+      {/* Services Section (before Clinic Hours) */}
       <UrgentServicesSection />
 
-      <section className="relative">
+      {/* Clinic Hours */}
+      <section className="relative bg-white py-14 md:py-20">
         {/* This invisible div is used to scroll to the hours section */}
         <div className="absolute mt-[-94px] md:mt-[-150px]" id="hours"></div>
-        {/* Hours Section after image */}
-        <div className="flex flex-col space-y-10 items-center pt-10">
-          <PlusSign />
-          <strong className="hm-section-title">
-            Clinic Hours
-          </strong>
-          <div className="w-full px-1/12">
+        <div className="hm-wrap mx-auto w-full max-w-7xl px-6 text-left">
+          <SectionHeader pill="Hours" title="Clinic Hours" />
+          <div className="mt-10 w-full">
             <HoursTable initialLocations={locations} />
           </div>
         </div>
       </section>
 
       {/* Reviews Section */}
-      <div className="grid justify-center justify-items-center pt-14 md:pt-20 gap-y-5 md:gap-y-10">
-        <PlusSign />
-        <strong className="hm-section-title">
-          Patient Reviews
-        </strong>
-        <p className="hm-section-sub">
-          Based on Real Reviews
-        </p>
-
-        {/* Grid for services */}
-        <ReviewsGrid />
-      </div>
+      <section className="bg-[#f5f5f7] py-14 md:py-20">
+        <div className="hm-wrap mx-auto w-full max-w-7xl px-6 text-left">
+          <SectionHeader pill="Patient Reviews" title="Based on Real Reviews" />
+        </div>
+        <div className="mx-auto w-full max-w-7xl mt-10">
+          <ReviewsGrid />
+        </div>
+      </section>
 
       {/* FAQ Section */}
       <FaqSection />
 
       {/* Location Section */}
-      <div className="grid justify-center justify-items-center pt-14 md:pt-20 gap-y-5 md:gap-y-10">
-        <PlusSign />
-        <strong className="hm-section-title">
-          Locations
-        </strong>
-      </div>
-      <div className="py-10">
-        <LocationsSection />
-      </div>
+      <section className="bg-white py-14 md:py-20">
+        <div className="hm-wrap mx-auto w-full max-w-7xl px-6 text-left">
+          <SectionHeader pill="Locations" title="Three locations. One hello." />
+          <div className="mt-10">
+            <LocationsSection />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

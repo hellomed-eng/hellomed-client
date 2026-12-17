@@ -1,13 +1,15 @@
 .navbar {
   position: sticky;
-  top: 10px;
-  margin: 10px clamp(8px,2vw,24px) 0;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(21,60,85,.12);
+  top: 16px;
+  margin: 16px clamp(12px,2.5vw,32px) 0;
+  border-radius: 24px;
+  box-shadow: 0 24px 56px rgba(21,60,85,.20), 0 4px 16px rgba(21,60,85,.10);
   z-index: 50;
-  background: rgba(255,255,255,.82);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255,255,255,.68);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,.65);
+  outline: 1px solid rgba(21,60,85,.08);
 }
 
 .navInner {
@@ -29,9 +31,10 @@
 
 .brandLogo {
   position: relative;
-  width: clamp(170px, 16vw, 240px);
+  width: clamp(170px, 42vw, 260px);
   height: auto;
   aspect-ratio: 751 / 304;
+  flex: none;
 }
 
 .navActions {
@@ -168,7 +171,7 @@
 
 @media (min-width: 1220px) {
   .brandLogo {
-    width: 220px;
+    width: 260px;
     height: auto;
   }
 
