@@ -103,6 +103,10 @@ export const clinicLocations: ClinicLocation[] = [
         href: "/urgent-care/acute-conditions/pink-eye",
       },
       {
+        name: "Ear wax removal",
+        detail: "Gentle removal for clogged or blocked ears",
+      },
+      {
         name: "Cuts & stitches",
         detail: "Wound care for minor cuts, no ER needed",
         href: "/urgent-care/acute-conditions/cut-laceration",
@@ -265,6 +269,10 @@ export const clinicLocations: ClinicLocation[] = [
       },
       {
         name: "Flu & COVID-19 vaccines",
+      },
+      {
+        name: "Ear wax removal",
+        detail: "Gentle removal for clogged or blocked ears",
       },
       {
         name: "Video visits",

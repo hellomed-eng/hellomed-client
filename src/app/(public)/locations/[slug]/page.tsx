@@ -217,7 +217,7 @@ export default async function ClinicLocationPage({ params }: PageProps) {
                 className="inline-flex items-center gap-2 rounded-lg bg-hmred px-4 py-2 font-bold text-white hover:bg-opacity-90"
               >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                Book online
+                Walk in or Book Online
               </a>
               <a
                 href={clinic.mapUrl}
