@@ -15,7 +15,7 @@ module.exports = {
   // leaving already-indexed URLs like /check-in/success stuck in the
   // index indefinitely. robots.txt disallow is for crawl-budget
   // management, not privacy/index control — noindex handles that here.
-  exclude: ["/admin/*", "/check-in", "/check-in/*"],
+  exclude: ["/admin/*", "/check-in", "/check-in/*", "/llms-full.txt", "/llms.txt"],
   robotsTxtOptions: {
     policies: [
       {
@@ -36,14 +36,16 @@ module.exports = {
     const lowPriority = ["/careers", "/future-employee", "/contact"];
 
     let priority = 0.7;
-    if (highPriority.some((p) => path.startsWith(p))) priority = 0.9;
+    if (path === "/") priority = 1.0;
+    else if (highPriority.some((p) => path.startsWith(p))) priority = 0.9;
     if (lowPriority.some((p) => path.startsWith(p))) priority = 0.4;
 
+    // No lastmod: build time is not a content-change date, and Google
+    // ignores lastmod it cannot trust. Omit rather than fabricate.
     return {
       loc: path,
       changefreq: path === "/" ? "daily" : "weekly",
       priority,
-      lastmod: new Date().toISOString(),
     };
   },
 };

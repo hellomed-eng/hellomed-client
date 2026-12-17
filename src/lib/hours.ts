@@ -27,7 +27,7 @@ const DAYS: { key: keyof LocationInfo; full: string; short: string }[] = [
 const FALLBACK_LOCATIONS: LocationInfo[] = [
   {
     code: "HELLOMED_Central",
-    title: "HELLOMED Urgent Care - Central Campus",
+    title: "HELLOMED Urgent Care-Central Campus",
     address: "625 E Liberty St, suite 10, Ann Arbor",
     mon: "9:00 am - 6:30 pm",
     tue: "9:00 am - 6:30 pm",
@@ -44,7 +44,7 @@ const FALLBACK_LOCATIONS: LocationInfo[] = [
   },
   {
     code: "HELLOMED_North",
-    title: "HELLOMED Urgent Care - North Campus",
+    title: "HELLOMED Urgent Care-North Campus",
     address: "2731 Plymouth Rd, Ann Arbor",
     mon: "9:00 am - 6:00 pm",
     tue: "Immigration medical exam",
@@ -61,7 +61,7 @@ const FALLBACK_LOCATIONS: LocationInfo[] = [
   },
   {
     code: "HELLOMED_South",
-    title: "HELLOMED Urgent Care In Meijer",
+    title: "HELLOMED Urgent Care in Meijer",
     address: "3145 Ann Arbor-Saline Rd, Ann Arbor, MI 48103",
     mon: "Closed",
     tue: "10:00 am - 5:30 pm",

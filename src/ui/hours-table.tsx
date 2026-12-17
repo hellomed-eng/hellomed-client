@@ -164,20 +164,6 @@ export default function HoursTable({
           </div>
         )
       )}
-      {(() => {
-        const now = toZonedTime(new Date(), "America/New_York");
-        const openingDate = toZonedTime(
-          new Date("2025-05-12T00:00:00"),
-          "America/New_York"
-        );
-        return (
-          isBefore(now, openingDate) && (
-            <div className="rounded-[28px] bg-red-50 p-6 text-left font-bold text-red-800">
-              <p>HELLOMED South is opening on May 12th!</p>
-            </div>
-          )
-        );
-      })()}
     </div>
   );
 }
