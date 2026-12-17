@@ -33,6 +33,13 @@ const nextConfig = {
     return [
       // Mapped redirects based on available pages
       { source: "/home", destination: "/", permanent: true },
+      { source: "/central-campus", destination: "/locations/central-campus", permanent: true },
+      { source: "/north-campus", destination: "/locations/north-campus", permanent: true },
+      { source: "/meijer", destination: "/locations/meijer", permanent: true },
+      { source: "/locations/south", destination: "/locations/meijer", permanent: true },
+      { source: "/locations/inside-meijer", destination: "/locations/meijer", permanent: true },
+      { source: "/locations/central", destination: "/locations/central-campus", permanent: true },
+      { source: "/locations/north", destination: "/locations/north-campus", permanent: true },
       {
         source: "/uti",
         destination: "/urgent-care/acute-conditions/uti",

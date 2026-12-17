@@ -123,7 +123,7 @@ export default function HomeLocations({ clinics }: { clinics: HomeClinic[] }) {
         return (
           <article key={clinic.slug} className={styles.card}>
             <p className={styles.tag}>{meta?.tag}</p>
-            <h3>{clinic.name}</h3>
+            <h3><Link href={`/locations/${clinic.slug}`}>{clinic.name}</Link></h3>
             <address className={styles.address}>{clinic.address}</address>
             <a href={`tel:${clinic.phoneE164}`} className={styles.phone}>{clinic.phoneDisplay}</a>
             <p className={`${styles.status} ${styles[st.tone]}`}>

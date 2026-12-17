@@ -49,6 +49,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: "en_US",
       type: "website",
     },
+    twitter: {
+      card: "summary_large_image",
+      title: clinic.metaTitle,
+      description: clinic.metaDescription,
+      images: [`https://www.hello-med.com${encodeURI(clinic.imageUrl)}`],
+    },
   };
 }
 
@@ -110,6 +116,18 @@ function structuredData(
   };
 }
 
+function breadcrumbStructuredData(clinic: ClinicLocation) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.hello-med.com/" },
+      { "@type": "ListItem", position: 2, name: "Locations", item: "https://www.hello-med.com/locations" },
+      { "@type": "ListItem", position: 3, name: clinic.name, item: clinicPageUrl(clinic.slug) },
+    ],
+  };
+}
+
 function faqStructuredData(clinic: ClinicLocation) {
   return {
     "@context": "https://schema.org",
@@ -152,14 +170,24 @@ export default async function ClinicLocationPage({ params }: PageProps) {
           __html: JSON.stringify(faqStructuredData(clinic)),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbStructuredData(clinic)),
+        }}
+      />
 
       {/* Header */}
       <section className="bg-hmblue text-white">
         <div className="container mx-auto grid gap-8 px-4 py-10 md:grid-cols-2 md:items-center md:py-14">
           <div>
-            <Link href="/locations" className="text-sm text-blue-100 hover:underline">
-              ← All locations
-            </Link>
+            <nav aria-label="Breadcrumb" className="text-sm text-blue-100">
+              <Link href="/" className="hover:underline">Home</Link>
+              <span aria-hidden="true"> / </span>
+              <Link href="/locations" className="hover:underline">Locations</Link>
+              <span aria-hidden="true"> / </span>
+              <span aria-current="page">{clinic.name}</span>
+            </nav>
             <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-blue-100">
               Walk-in urgent care · Ann Arbor, MI
             </p>
