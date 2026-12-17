@@ -11,6 +11,13 @@
 - [Insurance Information](https://www.hello-med.com/insurance-information): Accepted insurance plans and self-pay rates.
 - [Contact](https://www.hello-med.com/contact): Phone, email, and location details.
 
+## Locations
+
+- [HELLOMED Urgent Care-Central Campus](https://www.hello-med.com/locations/central-campus): 625 E Liberty St, Suite 10 (Lower Level), Ann Arbor, MI 48104; (734) 707-1904. Walk-in urgent care near U-M Central Campus, open Sundays, no on-site X-ray.
+- [HELLOMED Urgent Care-North Campus](https://www.hello-med.com/locations/north-campus): 2731 Plymouth Rd, Ann Arbor, MI 48105; (734) 619-0777. Walk-in Mon/Wed/Fri with on-site X-ray; Tue/Thu/Sat immigration exams by appointment.
+- [HELLOMED Urgent Care in Meijer](https://www.hello-med.com/locations/meijer): 3145 Ann Arbor-Saline Rd, inside Meijer next to the pharmacy, Ann Arbor, MI 48103; (734) 255-3185. Walk-in urgent care with on-site X-ray, open Saturdays.
+- [All Locations](https://www.hello-med.com/locations): Compare all three Ann Arbor clinics, hours, and directions.
+
 ## Full Reference
 
 - [Full Clinical & Operational Guide](https://www.hello-med.com/llms-full.txt): Complete details on locations, hours, pricing, and clinical protocols.
