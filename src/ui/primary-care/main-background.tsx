@@ -38,7 +38,7 @@ export default function MainBackground() {
           />
           <div className="relative aspect-[4/3] rounded-[32px] overflow-hidden shadow-[0_24px_56px_rgba(21,60,85,0.20)]">
             <Image
-              src="/primary-main-bg.jpg"
+              src="/sample-hero.svg"
               alt="HELLOMED primary care clinic in Ann Arbor"
               fill
               priority
@@ -48,7 +48,7 @@ export default function MainBackground() {
           </div>
           <div className="absolute bottom-0 left-0 w-2/5 max-w-[240px] aspect-[4/3] rounded-[24px] overflow-hidden border-4 border-white shadow-[0_18px_40px_rgba(21,60,85,0.24)]">
             <Image
-              src="/primary-service-0.jpg"
+              src="/sample-urgent.svg"
               alt="Physical Exam"
               fill
               sizes="(max-width:1024px) 40vw, 240px"
