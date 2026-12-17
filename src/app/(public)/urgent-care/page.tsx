@@ -7,6 +7,8 @@ import HoursTable from "@/ui/hours-table";
 import FaqSection from "@/ui/urgent-care/faq-section";
 import { urgentCareFaqStructuredData } from "@/lib/content/structured-data/urgent-care-faq";
 import { fetchLocations } from "@/lib/hours";
+import Link from "next/link";
+import { urgentNavBarItems } from "@/lib/content/navbar-items";
 
 // Hours come from the locations API (admin "Change hours" page); revalidate
 // hourly so the server-rendered hours stay current without a deploy.
@@ -57,6 +59,24 @@ export default async function UrgentHome() {
 
       {/* Services Section (before Clinic Hours) */}
       <UrgentServicesSection />
+
+      {/* Acute Conditions: every subpage as a direct, tappable link */}
+      <section className="bg-white py-14 md:py-20" id="acute-conditions">
+        <div className="hm-wrap mx-auto w-full max-w-7xl px-6 text-left">
+          <SectionHeader pill="Acute Conditions" title="Conditions We Treat" />
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {urgentNavBarItems[0].dropdown.map((condition) => (
+              <Link
+                key={condition.href}
+                href={condition.href}
+                className="rounded-2xl border border-[#153C55]/10 bg-[#f5f5f7] px-4 py-3 font-semibold text-[#153C55] transition-colors hover:bg-white hover:text-[#AD1F23]"
+              >
+                {condition.name} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Clinic Hours */}
       <section className="relative bg-white py-14 md:py-20">

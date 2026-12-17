@@ -137,7 +137,8 @@
 }
 
 .mobileMenuOpen {
-  max-height: 500px;
+  max-height: 640px;
+  padding-bottom: 1rem;
   opacity: 1;
 }
 
@@ -202,3 +203,26 @@
 .navLink:hover{background:#f6f8fa;color:#ad1f23;transform:none}
 .navLink::after{display:none}
 .navCtaDesktop{font-size:15px;min-height:44px;padding:10px 20px}
+
+/* Nav alignment fix: one row, no wrap (Contact was wrapping to line 2),
+   Careers restored alongside FAQ. Wider bar + tighter spacing + nowrap;
+   desktop row only at widths that fit, hamburger below. */
+.navbar{width:min(1400px,calc(100% - 24px))}
+.navInner{gap:.5rem;padding:8px 12px 8px 18px;flex-wrap:nowrap}
+.brand{flex:none}
+.navActions{flex-wrap:nowrap;min-width:0}
+.navLinksDesktop{flex-wrap:nowrap;gap:0;align-items:center}
+.navLink{white-space:nowrap;font-size:14px;padding:8px 7px}
+.navCtaDesktop{white-space:nowrap;flex:none;font-size:14px;padding:10px 16px}
+@media (max-width:1279px){
+  .menuButton{display:inline-flex}
+  .navLinksDesktop{display:none}
+  .navCtaDesktop{display:none}
+  .mobileMenu{display:grid}
+}
+@media (min-width:1280px){
+  .menuButton{display:none}
+  .navLinksDesktop{display:flex}
+  .navCtaDesktop{display:inline-flex}
+  .mobileMenu{display:none}
+}

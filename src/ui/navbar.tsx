@@ -85,6 +85,11 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
               <Link href="/insurance-information">Insurance Information</Link>
             </div>
           </div>
+          <div className="py-3">
+            <div className="font-semibold lg:text-lg text-nowrap text-center mr-6 lg:mr-10">
+              <Link href="/future-employee">Careers</Link>
+            </div>
+          </div>
         </DesktopMenu>
       </div>
 
@@ -106,6 +111,13 @@ export default function Navbar({ theme }: { theme: "urgent" | "primary" }) {
             onClick={() => setNavOpen(false)}
           >
             Insurance Information
+          </Link>
+          <Link
+            href="/future-employee"
+            className="mt-1 block px-2 py-1 font-semibold rounded"
+            onClick={() => setNavOpen(false)}
+          >
+            Careers
           </Link>
           <Link
             href="/contact"
