@@ -91,8 +91,11 @@ export default function HoursTable({
                 every location, server-rendered from the admin Change Hours
                 API — no tap/accordion needed to see hours. */}
             <div className="bg-hmblue text-white p-4 w-full md:text-xl">
-              <h3 className="font-bold">{title}</h3>
-              {address ? <p className="text-sm font-normal opacity-90 mt-1">{address}</p> : null}
+              {/* Explicit white: global heading color otherwise overrides
+                  the inherited header color, leaving clinic names dark
+                  navy on the navy header (address stayed readable). */}
+              <h3 className="font-bold text-white" style={{ color: "#fff" }}>{title}</h3>
+              {address ? <p className="text-sm font-normal text-white/90 mt-1" style={{ color: "rgba(255,255,255,0.92)" }}>{address}</p> : null}
             </div>
             <div className="bg-transparent">
                   {!open ? (
