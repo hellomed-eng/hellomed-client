@@ -38,6 +38,7 @@ export async function GET() {
       `- **Phone:** ${clinic.phoneDisplay}`,
       `- **Hours:** ${location ? llmsHoursLine(location) : "Call for current hours."}`,
       `- **Note:** ${LOCATION_NOTES[clinic.slug]}`,
+      `- **Services:** ${clinic.services.map((service) => service.name).join(", ")}`,
       `- **Location Page:** [${LOCATION_HEADINGS[clinic.slug]}](https://www.hello-med.com/locations/${clinic.slug})`,
       `- **Booking Link:** [Book at ${LOCATION_HEADINGS[clinic.slug]}](https://www.hello-med.com/make-appointment)`,
     ].join("\n");
