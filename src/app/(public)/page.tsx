@@ -79,7 +79,7 @@ export default async function LandingPage() {
             <p className={styles.eyebrow}>Urgent Care Clinic Ann Arbor</p>
 
             <h1 className={styles.heroTitle}>
-              Walk-In Urgent Care in Ann Arbor
+              Walk-In <span className={styles.heroAccent}>Urgent Care</span> in Ann Arbor
             </h1>
             <p className={styles.heroSubtitle}>
               HELLOMED Walk-in Clinic is a neighborhood-focused clinic dedicated
@@ -199,7 +199,7 @@ export default async function LandingPage() {
           <div className={styles.sectionHeaderLight}>
             <h2>Clinic Hours</h2>
             <p>
-              Tap each location to see today&apos;s hours and holiday updates.
+              All three clinics, full week — updated from our admin dashboard.
             </p>
           </div>
           <div className={styles.hoursPanel}>
