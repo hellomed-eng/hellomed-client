@@ -1,20 +1,20 @@
 .navbar {
   position: sticky;
-  top: 16px;
-  margin: 16px clamp(12px,2.5vw,32px) 0;
-  border-radius: 24px;
-  box-shadow: 0 24px 56px rgba(21,60,85,.20), 0 4px 16px rgba(21,60,85,.10);
+  top: 14px;
+  width:min(1240px,calc(100% - 32px));margin:14px auto 0;
+  border-radius: 22px;
+  box-shadow: 0 16px 44px rgba(16,46,66,.10);
   z-index: 50;
-  background: rgba(255,255,255,.68);
-  backdrop-filter: blur(22px) saturate(1.6);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(21,60,85,.09);
   outline: 1px solid rgba(21,60,85,.08);
 }
 
 .navInner {
   margin: 0 auto;
-  padding: clamp(0.85rem, 1.2vw, 1.25rem) clamp(1.25rem, 2vw, 2.5rem);
+  min-height:74px;padding:8px 14px 8px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,7 +31,7 @@
 
 .brandLogo {
   position: relative;
-  width: clamp(170px, 42vw, 260px);
+  height:58px;width:143px;
   height: auto;
   aspect-ratio: 751 / 304;
   flex: none;
@@ -171,7 +171,7 @@
 
 @media (min-width: 1220px) {
   .brandLogo {
-    width: 260px;
+    width:143px;height:58px;
     height: auto;
   }
 
@@ -197,3 +197,8 @@
     display: none;
   }
 }
+@media (max-width:900px){.brandLogo{height:50px;width:124px}}
+.navLink{font-size:15px;font-weight:500;color:#243b4a;padding:8px 10px;min-height:40px;border-radius:999px}
+.navLink:hover{background:#f6f8fa;color:#ad1f23;transform:none}
+.navLink::after{display:none}
+.navCtaDesktop{font-size:15px;min-height:44px;padding:10px 20px}

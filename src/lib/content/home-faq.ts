@@ -1,27 +1,8 @@
 export const homeFaq = [
-  {
-    question: "Which HELLOMED location should I go to?",
-    answer:
-      "Any of our three Ann Arbor locations — Central, North, or South (inside Meijer) — can see you for urgent care. Choose whichever is closest or has hours that fit your schedule. See the Locations section below for addresses and hours.",
-  },
-  {
-    question: "What's the difference between urgent care and primary care at HELLOMED?",
-    answer:
-      "Urgent care is walk-in, no appointment needed, for non-life-threatening illness and injury that needs same-day attention. Primary care is scheduled and focused on ongoing health management, annual physicals, and preventive care. Both are available at HELLOMED.",
-  },
-  {
-    question: "Do I need an appointment?",
-    answer:
-      "No appointment is necessary for urgent care — walk in anytime during clinic hours. Primary care visits and immigration medical exams are scheduled in advance through our Make an Appointment page.",
-  },
-  {
-    question: "What insurance does HELLOMED accept?",
-    answer:
-      "HELLOMED is in-network with most major insurance plans, including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Meridian, Medicare, and Michigan Medicaid. Self-pay rates are available. See our Insurance Information page for details.",
-  },
-  {
-    question: "Can HELLOMED complete my immigration medical exam (Form I-693)?",
-    answer:
-      "Yes. HELLOMED has a USCIS-designated Civil Surgeon on staff who can complete Form I-693 exams, including required labs and vaccinations. Visit our Immigration Medical Exam page to learn more.",
-  },
+  { question: "Which HELLOMED location is open on weekends?", answer: "Central Campus is open Sundays, 11 AM \u2013 4 PM. The Meijer location is open Saturdays, 10 AM \u2013 4 PM. North Campus offers immigration medical exams by appointment on Saturdays." },
+  { question: "Do I need an appointment for urgent care in Ann Arbor?", answer: "No. Urgent care at all three HELLOMED locations in Ann Arbor is walk-in, with no appointment needed. Immigration medical exams (Form I-693) and primary care visits are by appointment \u2014 call the location nearest you to schedule." },
+  { question: "Where can I get an X-ray in Ann Arbor?", answer: "On-site X-ray is available at HELLOMED North Campus (2731 Plymouth Rd) and inside Meijer (3145 Ann Arbor-Saline Rd). Central Campus does not offer on-site X-ray." },
+  { question: "What should I bring to my immigration medical exam?", answer: "Bring a government-issued photo ID (passport preferred), your vaccination records, and Form I-693 with Part 1 completed but not signed. The immigration medical exam is $359, or $259 with insurance." },
+  { question: "Is STD testing at HELLOMED confidential?", answer: "Yes. STD testing is confidential and judgment-free at all three Ann Arbor locations, and Central Campus is steps from the University of Michigan Central Campus." },
+  { question: "What insurance does HELLOMED accept?", answer: "HELLOMED is in-network with most major insurance plans, including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Meridian, Medicare, and Michigan Medicaid. Self-pay rates are available. See Insurance Information for details." },
 ];

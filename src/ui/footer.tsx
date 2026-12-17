@@ -16,24 +16,22 @@ export default async function Footer() {
     <footer className="bg-white text-hmblue pt-16 pb-14 mt-8">
       <div className="hm-wrap">
         {/* Closing panel */}
-        <div className="hm-closing mb-16">
-          <p className="hm-pill mb-5">Walk-ins welcome</p>
+        <div className="hm-closing hm-closing-exact">
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-none">
             3 locations. 1 hello.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/80">
-            Care that says hello — walk in, or book online at the Ann Arbor
-            clinic nearest you.
+            Central Campus · North Campus · Inside Meijer. Wherever you are in Ann Arbor, urgent care is minutes away.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/make-appointment" className="hm-btn-primary">
-              Walk-in or Book Online
-            </Link>
+            <a href="tel:+17342101122" className="hm-btn-primary">
+              Call (734) 210-1122
+            </a>
             <Link
-              href="/contact"
+              href="/locations"
               className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
             >
-              Contact Us
+              Which clinic is closest?
             </Link>
           </div>
         </div>
@@ -41,7 +39,7 @@ export default async function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="mb-6 md:mb-0">
             <Image src="/logo.png" alt="HELLOMED logo" width={260} height={105} className="w-[240px] h-auto mb-3" />
-            <p className="text-[#6e6e73]">Medical attention you can rely on.</p>
+            <p className="text-[#6e6e73]">Medical attention you can rely on. Walk-in urgent care and primary care in Ann Arbor, Michigan, since 2014.</p>
           </div>
           <div className="mb-6 md:mb-0">
             <h3 className="text-lg font-semibold">Quick Links</h3>
@@ -54,6 +52,11 @@ export default async function Footer() {
               <li>
                 <Link href="/locations" className="hover:text-hmred">
                   Locations
+                </Link>
+              </li>
+              <li>
+                <Link href="/#whats-new" className="hover:text-hmred">
+                  What&apos;s new at HELLOMED
                 </Link>
               </li>
               <li>
@@ -83,6 +86,11 @@ export default async function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/urgent-care/telemedicine" className="hover:text-hmred">
+                  Telemedicine
+                </Link>
+              </li>
+              <li>
                 <Link href="/future-employee" className="hover:text-hmred">
                   Careers
                 </Link>
@@ -103,8 +111,8 @@ export default async function Footer() {
           <div className="mb-6 md:mb-0">
             <h3 className="text-lg font-semibold">Contact Us</h3>
             <ul className="mt-2 space-y-2 text-[#6e6e73]">
-              <li>(734) 210-1122</li>
-              <li>JWHS@hello-med.com</li>
+              <li><a href="tel:+17342101122" className="hover:text-hmred">(734) 210-1122</a></li>
+              <li><a href="mailto:JWHS@hello-med.com" className="hover:text-hmred">JWHS@hello-med.com</a></li>
             </ul>
           </div>
           <div>
@@ -200,9 +208,13 @@ export default async function Footer() {
         </div>
         <div className="text-left mt-12">
           <p className="text-sm text-[#6e6e73]">
-            &copy; HELLOMED {new Date().getFullYear()}. All rights reserved.
+            &copy; HELLOMED {new Date().getFullYear()}. All rights reserved. If this is an emergency, call 911.
           </p>
         </div>
+      </div>
+      <div className="hm-callbar">
+        <a href="tel:+17342101122" className="hm-callbar-call">Call HELLOMED</a>
+        <Link href="/locations" className="hm-callbar-locations">Locations</Link>
       </div>
     </footer>
   );
