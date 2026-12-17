@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 // Sample redesign: left-aligned pill section header (replaces the centered
 // PlusSign + <strong> headers). Uses the shared .hm-pill / .hm-section-title

@@ -27,7 +27,7 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 // Regenerate hourly so server-rendered hours/schema follow admin edits.
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;

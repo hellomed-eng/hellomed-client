@@ -11,6 +11,9 @@
 .open{background:#e6f4ec;color:#1b463c}.open .dot{background:#2fa84f}
 .soon{background:#fdf0dc;color:#7a4d00}.soon .dot{background:#e8930c}
 .statusNote{font-size:14.5px;color:#5b6b76;margin:10px 0 0}
+.holiday{background:#fdf0dc;border:1px solid #f0d9ae;border-radius:16px;padding:14px 16px;margin-top:14px}
+.holidayTitle{font-size:14.5px;font-weight:700;color:#7a4d00;margin:0}
+.holidayMessage{font-size:14.5px;color:#7a4d00;line-height:1.55;margin:6px 0 0}
 .hours{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
 .hours th,.hours td{padding:7px 0;border-bottom:1px solid #eef2f5;font-weight:400;color:#314856}
 .hours th{text-align:left}

@@ -14,7 +14,7 @@ import {
 } from "@/lib/hours";
 
 // Regenerate hourly so server-rendered hours follow admin "Change hours" edits.
-export const revalidate = 3600;
+export const revalidate = 300;
 
 const TITLE = "Urgent Care Locations in Ann Arbor | HELLOMED";
 const DESCRIPTION =
