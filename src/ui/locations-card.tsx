@@ -8,6 +8,7 @@ interface LocationCardProps {
   internalUrl?: string;
   pageUrl?: string;
   mapUrl: string;
+  appointmentUrl?: string;
   alt: string;
   address?: string;
   phone?: string;
@@ -21,6 +22,7 @@ export default function LocationCard({
   internalUrl,
   pageUrl,
   mapUrl,
+  appointmentUrl,
   alt,
   address,
   phone,
@@ -44,16 +46,23 @@ export default function LocationCard({
             Hours, services &amp; directions →
           </Link>
         )}
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {internalUrl ? (
             <a href={internalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-hmblue px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-hmred">
               More information
               <span className="sr-only"> about {name}</span>
             </a>
           ) : (
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-hmblue px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-hmred">
-              View on Google Maps
-            </a>
+            <>
+              {appointmentUrl && (
+                <a href={appointmentUrl} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full bg-hmred px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-hmblue">
+                  Book appointment
+                </a>
+              )}
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full bg-hmblue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-hmred">
+                View on Google Maps
+              </a>
+            </>
           )}
         </div>
       </div>

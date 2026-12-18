@@ -81,6 +81,7 @@ export default function LocationsSection({
             name={location.name}
             imageUrl={location.imageUrl}
             mapUrl={location.mapUrl}
+            appointmentUrl={appointmentLinks ? undefined : location.appointmentUrl}
             internalUrl={location.internalUrl}
             pageUrl={location.pageUrl}
             alt={location.alt}
