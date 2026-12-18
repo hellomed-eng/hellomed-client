@@ -127,6 +127,7 @@ export default async function LandingPage() {
     phoneDisplay: clinic.phoneDisplay,
     phoneE164: clinic.phoneE164,
     mapUrl: clinic.mapUrl,
+    appointmentUrl: clinic.appointmentUrl,
     hours: matchLocation(locations, clinic.hoursMatch) ?? null,
   }));
 

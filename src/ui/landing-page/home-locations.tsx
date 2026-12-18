@@ -18,6 +18,7 @@ export interface HomeClinic {
   phoneDisplay: string;
   phoneE164: string;
   mapUrl: string;
+  appointmentUrl: string;
   hours: LocationInfo | null;
 }
 
@@ -192,9 +193,14 @@ export default function HomeLocations({ clinics: initialClinics }: { clinics: Ho
               <a href={`tel:${clinic.phoneE164}`} className={styles.call}>Call</a>
               <Link href={`/locations/${clinic.slug}`} className={styles.directions}>Hours &amp; directions</Link>
             </div>
-            <a href={clinic.mapUrl} target="_blank" rel="noreferrer" className={styles.mapLink}>
-              View on Google Maps ›
-            </a>
+            <div className={styles.mapRow}>
+              <a href={clinic.appointmentUrl} target="_blank" rel="noreferrer" className={styles.book}>
+                Book appointment
+              </a>
+              <a href={clinic.mapUrl} target="_blank" rel="noreferrer" className={styles.mapLink}>
+                View on Google Maps ›
+              </a>
+            </div>
           </article>
         );
       })}
