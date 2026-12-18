@@ -111,11 +111,11 @@ export default async function LocationsIndexPage() {
                 <Link href={`/locations/${clinic.slug}`} className="mt-5 inline-block rounded-lg bg-hmblue px-4 py-2 text-center font-bold text-white hover:bg-opacity-90">
                   Hours, services &amp; directions
                 </Link>
-                <div className="mt-2 flex items-center gap-2">
-                  <a href={clinic.appointmentUrl} target="_blank" rel="noopener noreferrer" className="flex-1 whitespace-nowrap rounded-lg bg-hmred px-2 py-2 text-center text-sm font-bold text-white hover:bg-opacity-90">
+                <div className="mt-2 flex flex-nowrap items-center gap-2">
+                  <a href={clinic.appointmentUrl} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-[0.9] whitespace-nowrap rounded-lg bg-hmred px-2 py-2 text-center text-[13px] sm:text-sm font-bold text-white hover:bg-opacity-90">
                     Book appointment
                   </a>
-                  <a href={clinic.mapUrl} target="_blank" rel="noopener noreferrer" className="flex-1 whitespace-nowrap px-2 py-2 text-center text-sm font-medium text-hmblue hover:underline">
+                  <a href={clinic.mapUrl} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-[1.1] whitespace-nowrap px-2 py-2 text-center text-[13px] sm:text-sm font-medium text-hmblue hover:underline">
                     View on Google Maps
                   </a>
                 </div>
