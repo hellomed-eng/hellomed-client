@@ -81,7 +81,7 @@ export default function LocationsSection({
             name={location.name}
             imageUrl={location.imageUrl}
             mapUrl={location.mapUrl}
-            appointmentUrl={appointmentLinks ? undefined : location.appointmentUrl}
+            appointmentUrl={location.internalUrl ? undefined : location.appointmentUrl}
             internalUrl={location.internalUrl}
             pageUrl={location.pageUrl}
             alt={location.alt}
@@ -90,7 +90,7 @@ export default function LocationsSection({
             lat={location.lat}
             lng={location.lng}
           />
-          {appointmentLinks &&
+          {appointmentLinks && location.internalUrl &&
             (location.appointmentUrl ? (
               <div className="flex justify-start items-center mt-4 px-1">
                 <Link
