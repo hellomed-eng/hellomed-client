@@ -1,6 +1,5 @@
 import React from "react";
 import LocationCard from "./locations-card";
-import Link from "next/link";
 
 const locations = [
   {
@@ -81,7 +80,7 @@ export default function LocationsSection({
             name={location.name}
             imageUrl={location.imageUrl}
             mapUrl={location.mapUrl}
-            appointmentUrl={location.internalUrl ? undefined : location.appointmentUrl}
+            appointmentUrl={location.internalUrl && !appointmentLinks ? undefined : location.appointmentUrl}
             internalUrl={location.internalUrl}
             pageUrl={location.pageUrl}
             alt={location.alt}
@@ -90,21 +89,9 @@ export default function LocationsSection({
             lat={location.lat}
             lng={location.lng}
           />
-          {appointmentLinks && location.internalUrl &&
-            (location.appointmentUrl ? (
-              <div className="flex justify-start items-center mt-4 px-1">
-                <Link
-                  href={location.appointmentUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full bg-hmred px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(173,31,35,0.25)] transition hover:bg-hmblue"
-                >
-                  Book Appointment
-                </Link>
-              </div>
-            ) : (
-              <p className="mt-4 px-1 text-left text-sm font-medium text-hmblue">Coming Soon</p>
-            ))}
+          {appointmentLinks && location.internalUrl && !location.appointmentUrl && (
+            <p className="mt-4 px-1 text-left text-sm font-medium text-hmblue">Coming Soon</p>
+          )}
         </div>
       ))}
     </div>

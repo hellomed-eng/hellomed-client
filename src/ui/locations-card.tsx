@@ -48,10 +48,17 @@ export default function LocationCard({
         )}
         <div className="mt-5 flex flex-nowrap items-center gap-2">
           {internalUrl ? (
-            <a href={internalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-hmblue px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-hmred">
-              More information
-              <span className="sr-only"> about {name}</span>
-            </a>
+            <>
+              <a href={internalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-w-0 flex-[1.1] items-center justify-center whitespace-nowrap rounded-full bg-hmblue px-2 py-2.5 text-[13px] sm:px-4 sm:text-sm font-semibold text-white transition hover:bg-hmred">
+                More information
+                <span className="sr-only"> about {name}</span>
+              </a>
+              {appointmentUrl && (
+                <a href={appointmentUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-w-0 flex-[0.9] items-center justify-center whitespace-nowrap rounded-full bg-hmred px-2 py-2.5 text-[13px] sm:px-4 sm:text-sm font-semibold text-white transition hover:bg-hmblue">
+                  Book Appointment
+                </a>
+              )}
+            </>
           ) : (
             <>
               {appointmentUrl && (
