@@ -152,6 +152,6 @@ body{color:#243b4a;line-height:1.55;letter-spacing:-.005em}
  body{padding-bottom:78px}
  .hm-callbar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-radius:20px;padding:10px;box-shadow:0 16px 44px rgba(16,46,66,.18)}
  .hm-callbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-family:var(--font-display);font-weight:600;text-decoration:none}
- .hm-callbar-call{background:#ad1f23;color:#fff}
+ .hm-callbar-book{background:#ad1f23;color:#fff;flex:1.6;font-size:15px;white-space:nowrap;padding-inline:8px}
  .hm-callbar-locations{background:#fff;color:#153c55;border:1.5px solid #cfd9e1}
 }
