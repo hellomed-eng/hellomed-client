@@ -213,7 +213,7 @@ export default async function Footer() {
         </div>
       </div>
       <div className="hm-callbar">
-        <a href="tel:+17342101122" className="hm-callbar-call">Call HELLOMED</a>
+        <Link href="/make-appointment" className="hm-callbar-book">Walk-in or Book Online</Link>
         <Link href="/locations" className="hm-callbar-locations">Locations</Link>
       </div>
     </footer>
