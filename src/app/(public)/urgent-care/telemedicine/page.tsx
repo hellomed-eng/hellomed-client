@@ -118,15 +118,15 @@ export default function TelemedicinePage() {
               <li>
                 Sickness: UTI, Pink Eye, Skin conditions, Minor sore throat
               </li>
-              <li>Medication refill for chronic disease conditions</li>
+              <li>Ongoing follow-up care for chronic conditions</li>
               <li>
                 Counselling: Smoking cessation, Weight management,
-                contraception, menopause
+                menopause care
               </li>
               <li>Wellness counselling</li>
               <li>
-                Follow up counselling: Adverse effects, Change or Addition of
-                medications
+                Follow-up visits: Review how you are responding to your
+                care plan and adjust next steps with your provider
               </li>
             </ul>
           </li>
