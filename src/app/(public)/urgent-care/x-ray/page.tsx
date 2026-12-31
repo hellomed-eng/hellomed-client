@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import MedicalReviewer from "@/ui/medical-reviewer";
 
 export const metadata: Metadata = {
   title: "Urgent Care X-Ray in Ann Arbor | HELLOMED North & Meijer",
@@ -30,6 +31,7 @@ export default function Page() {
         <h1 className="mt-4 text-4xl md:text-5xl font-semibold leading-[1.08] tracking-tight text-[#153C55]">
           Urgent Care X-Ray in Ann Arbor
         </h1>
+        <MedicalReviewer pageName="Urgent Care X-Ray in Ann Arbor" pageUrl="https://www.hello-med.com/urgent-care/x-ray" />
         <p className="mt-6 text-lg leading-relaxed text-slate-700">HELLOMED offers on-site X-ray at two Ann Arbor locations: HELLOMED Urgent Care-North Campus (2731 Plymouth Rd) and HELLOMED Urgent Care in Meijer (3145 Ann Arbor-Saline Rd). Central Campus does not offer on-site X-ray.</p>
         <p className="mt-4 leading-relaxed text-slate-700">Walk in for X-ray evaluation of sprains, possible fractures, joint pain, and chest symptoms such as persistent cough. A clinician examines you first and orders imaging only when it will change your care, so you avoid an ER visit and ER pricing for minor injuries.</p>
         <div className="mt-10 flex flex-wrap gap-3">

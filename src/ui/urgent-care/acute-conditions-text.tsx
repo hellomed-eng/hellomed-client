@@ -1,4 +1,5 @@
 import React from "react";
+import MedicalReviewer from "@/ui/medical-reviewer";
 
 interface ConditionInfoProps {
   diseaseName: string;
@@ -23,6 +24,7 @@ export default function AcuteConditionsText({
         {diseaseName}
       </h1>
       <p className="mb-2 max-w-3xl leading-relaxed text-[#3a3a3c] lg:text-xl">{description}</p>
+      <MedicalReviewer pageName={diseaseName} />
 
       <div className="mt-8">
         {questionsAndAnswers.map((qa, index) => (
@@ -36,6 +38,20 @@ export default function AcuteConditionsText({
           </div>
         ))}
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: questionsAndAnswers.map((qa) => ({
+              "@type": "Question",
+              name: qa.question,
+              acceptedAnswer: { "@type": "Answer", text: qa.answer },
+            })),
+          }),
+        }}
+      />
     </div>
   );
 }

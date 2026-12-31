@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import MedicalReviewer from "@/ui/medical-reviewer";
 
 export const metadata: Metadata = {
   title: "Ear Wax Removal in Ann Arbor | HELLOMED Urgent Care",
@@ -30,6 +31,7 @@ export default function Page() {
         <h1 className="mt-4 text-4xl md:text-5xl font-semibold leading-[1.08] tracking-tight text-[#153C55]">
           Ear Wax Removal in Ann Arbor
         </h1>
+        <MedicalReviewer pageName="Ear Wax Removal in Ann Arbor" pageUrl="https://www.hello-med.com/urgent-care/ear-wax-removal" />
         <p className="mt-6 text-lg leading-relaxed text-slate-700">HELLOMED offers gentle ear wax removal for clogged or blocked ears at all three Ann Arbor locations: HELLOMED Urgent Care-Central Campus, HELLOMED Urgent Care-North Campus, and HELLOMED Urgent Care in Meijer. Walk in during clinic hours or book online — no referral needed.</p>
         <p className="mt-4 leading-relaxed text-slate-700">Ear wax buildup can cause muffled hearing, ear fullness, ringing, itching, or ear pain. A clinician examines your ear first, then removes wax safely in the clinic. If your symptoms are from an ear infection instead, we can diagnose and treat that during the same visit.</p>
         <div className="mt-10 flex flex-wrap gap-3">
