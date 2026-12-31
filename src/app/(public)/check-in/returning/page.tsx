@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback } from "react";
+import { Suspense, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/ui/external/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/external/card";
 import { Input } from "@/ui/external/input";
@@ -17,6 +18,7 @@ import {
 } from "@/ui/external/select";
 import { Checkbox } from "@/ui/external/checkbox";
 import {
+  parseCheckInLocation,
   ReturningCheckInFormInputs,
   toReturningCheckInPostBody,
 } from "@/lib/types/check-in";
@@ -45,7 +47,9 @@ const INITIAL_FORM: ReturningCheckInFormInputs = {
   medicationAllergy: "",
 };
 
-export default function ReturningCheckInFormPage() {
+function ReturningCheckInFormPageContent() {
+  const searchParams = useSearchParams();
+  const location = parseCheckInLocation(searchParams.get("location"));
   const validate = useCallback((formInputs: ReturningCheckInFormInputs) => {
     const required = [
       formInputs.name !== "",
@@ -106,7 +110,7 @@ export default function ReturningCheckInFormPage() {
       if (copy.preferredPharmacy === "others") {
         copy.preferredPharmacy = tempPreferredPharmacy;
       }
-      return toReturningCheckInPostBody(copy);
+      return toReturningCheckInPostBody(copy, location);
     },
   });
 
@@ -117,7 +121,7 @@ export default function ReturningCheckInFormPage() {
           Returning Patient Check-In
         </CardTitle>
         <Link
-          href="/check-in"
+          href={location ? `/check-in?location=${location}` : "/check-in"}
           className="text-blue-600 border-blue-600 hover:underline px-4 py-2 rounded-md"
         >
           New Patient?
@@ -397,5 +401,13 @@ export default function ReturningCheckInFormPage() {
         </form>
       </CardContent>
     </Card>
+  );
+}
+
+export default function ReturningCheckInFormPage() {
+  return (
+    <Suspense>
+      <ReturningCheckInFormPageContent />
+    </Suspense>
   );
 }
