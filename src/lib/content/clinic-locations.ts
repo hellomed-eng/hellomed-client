@@ -298,7 +298,7 @@ export const clinicLocations: ClinicLocation[] = [
       {
         question: "How much is an immigration medical exam (Form I-693)?",
         answer:
-          "The exam is $359, or $259 with insurance. Immigration medical exams at North Campus are by appointment on Tuesday, Thursday and Saturday.",
+          "The exam is $359, or $259 with insurance. Immigration medical exams at North Campus are by appointment on Thursday and Saturday only.",
       },
       {
         question: "What insurance does HELLOMED accept, and what if I am uninsured?",
