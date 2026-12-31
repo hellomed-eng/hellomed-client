@@ -22,7 +22,7 @@ const DAYS: { key: keyof LocationInfo; full: string; short: string }[] = [
   { key: "sun", full: "Sunday", short: "Sun" },
 ];
 
-// Last known-good hours (confirmed Dec 31, 2026). Used only if the API is unreachable,
+// Last known-good hours (January 2027 schedule, confirmed Dec 31, 2026). Used only if the API is unreachable,
 // so the footer/schema/llms-full never render empty.
 const FALLBACK_LOCATIONS: LocationInfo[] = [
   {
@@ -31,9 +31,9 @@ const FALLBACK_LOCATIONS: LocationInfo[] = [
     address: "625 E Liberty St, suite 10, Ann Arbor",
     mon: "9:00 am - 6:30 pm",
     tue: "9:00 am - 6:30 pm",
-    wed: "8:30 am - 6:30 pm",
-    thu: "9:00 am - 2:00 pm",
-    fri: "10:00 am - 2:00 pm",
+    wed: "9:00 am - 6:30 pm",
+    thu: "9:00 am - 6:30 pm",
+    fri: "9:00 am - 3:00 pm",
     sat: "Closed",
     sun: "11:00 am - 4:00 pm",
     lunch_break: "Mon - Wed 1:00 pm - 1:30 pm",
@@ -47,9 +47,9 @@ const FALLBACK_LOCATIONS: LocationInfo[] = [
     title: "HELLOMED Urgent Care-North Campus",
     address: "2731 Plymouth Rd, Ann Arbor",
     mon: "9:00 am - 6:00 pm",
-    tue: "9:00 am - 6:00 pm",
+    tue: "3:00 pm - 7:00 pm",
     wed: "9:00 am - 6:00 pm",
-    thu: "Immigration medical exam",
+    thu: "3:00 pm - 7:00 pm",
     fri: "9:00 am - 6:00 pm",
     sat: "Immigration medical exam only",
     sun: "Closed",
@@ -64,9 +64,9 @@ const FALLBACK_LOCATIONS: LocationInfo[] = [
     title: "HELLOMED Urgent Care in Meijer",
     address: "3145 Ann Arbor-Saline Rd, Ann Arbor, MI 48103",
     mon: "10:00 am - 6:30 pm",
-    tue: "10:00 am - 5:30 pm",
+    tue: "10:00 am - 2:00 pm",
     wed: "10:00 am - 6:30 pm",
-    thu: "10:00 am - 5:30 pm",
+    thu: "10:00 am - 2:00 pm",
     fri: "10:00 am - 6:30 pm",
     sat: "10:00 am - 4:00 pm",
     sun: "Closed",

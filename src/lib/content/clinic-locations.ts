@@ -283,7 +283,7 @@ export const clinicLocations: ClinicLocation[] = [
       {
         question: "When can I walk in to HELLOMED North Campus?",
         answer:
-          "Walk-in urgent care is available Monday, Tuesday, Wednesday and Friday, 9am–6pm. Thursday and Saturday are reserved for immigration medical exams by appointment, and the clinic is closed on Sundays. See the hours above for the current schedule.",
+          "Walk-in urgent care is available Monday, Wednesday and Friday, 9am–6pm, and Tuesday and Thursday, 3–7pm. Immigration medical exams are by appointment on Thursday and Saturday, and the clinic is closed on Sundays. See the hours above for the current schedule.",
       },
       {
         question: "Does HELLOMED North Campus offer X-ray and EKG?",
@@ -416,7 +416,7 @@ export const clinicLocations: ClinicLocation[] = [
       {
         question: "Is HELLOMED in Meijer open on Saturdays?",
         answer:
-          "Yes, the Meijer clinic is open Monday through Saturday (Saturdays 10am–4pm) and closed on Sundays. See the hours above for the current schedule. Walk-ins are welcome, and online booking is also available.",
+          "Yes, the Meijer clinic is open Monday through Saturday (Saturdays 10am–4pm; Tuesday and Thursday 10am–2pm) and closed on Sundays. See the hours above for the current schedule. Walk-ins are welcome, and online booking is also available.",
       },
       {
         question: "Does HELLOMED in Meijer offer X-ray and IV therapy?",

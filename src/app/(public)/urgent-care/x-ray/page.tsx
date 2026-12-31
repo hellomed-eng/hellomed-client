@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "Where can I get an urgent care X-ray in Ann Arbor?", a: "HELLOMED Urgent Care-North Campus and HELLOMED Urgent Care in Meijer both offer on-site X-ray during walk-in hours." },
   { q: "Does HELLOMED Central Campus have X-ray?", a: "No. Central Campus does not offer on-site X-ray; use North Campus or the Meijer location for imaging." },
-  { q: "Do I need an appointment for X-ray?", a: "No. Walk in during clinic hours at North Campus (Mon/Tue/Wed/Fri 9am–6pm) or inside Meijer, or book online." },
+  { q: "Do I need an appointment for X-ray?", a: "No. Walk in during clinic hours at North Campus (Mon/Wed/Fri 9am–6pm, Tue/Thu 3–7pm) or inside Meijer, or book online." },
 ];
 
 export default function Page() {
