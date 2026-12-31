@@ -7,6 +7,21 @@ export interface CheckInBase {
 
 export type CheckInFormType = "new" | "returning";
 
+/**
+ * Clinic location from the check-in QR code (?location=...):
+ * liberty = Central Campus, plymouth = North Campus, meijer = South in Meijer.
+ * Anything else is ignored so no location is sent.
+ */
+export type CheckInLocation = "liberty" | "plymouth" | "meijer";
+
+export function parseCheckInLocation(
+  value: string | null | undefined,
+): CheckInLocation | undefined {
+  return value === "liberty" || value === "plymouth" || value === "meijer"
+    ? value
+    : undefined;
+}
+
 export interface CheckInImageFields {
   idImage: boolean;
   insuranceImageFront: boolean;
@@ -45,6 +60,7 @@ export interface ReturningCheckInFormInputs
 /** POST /api/v1/check-in/ — new patient */
 export interface NewCheckInPostBody extends CheckInBase, CheckInImageFields {
   formType: "new";
+  location?: CheckInLocation;
   phone: string;
   hearAboutUs: string;
   address: string;
@@ -60,6 +76,7 @@ export interface NewCheckInPostBody extends CheckInBase, CheckInImageFields {
 /** POST /api/v1/check-in/ — returning patient */
 export interface ReturningCheckInPostBody {
   formType: "returning";
+  location?: CheckInLocation;
   name: string;
   birthDate: string;
   reasonForVisit: string;
@@ -82,9 +99,12 @@ export type CheckInPostBody = NewCheckInPostBody | ReturningCheckInPostBody;
 
 export function toNewCheckInPostBody(
   form: CheckInFormInputs,
+  location?: CheckInLocation,
 ): NewCheckInPostBody {
+  const validLocation = parseCheckInLocation(location);
   return {
     formType: "new",
+    ...(validLocation ? { location: validLocation } : {}),
     name: form.name,
     birthDate: form.birthDate,
     phone: form.phone,
@@ -107,7 +127,9 @@ export function toNewCheckInPostBody(
 
 export function toReturningCheckInPostBody(
   form: ReturningCheckInFormInputs,
+  location?: CheckInLocation,
 ): ReturningCheckInPostBody {
+  const validLocation = parseCheckInLocation(location);
   const medicationAllergy =
     form.medicationAllergyType === "none"
       ? "No known allergies"
@@ -115,6 +137,7 @@ export function toReturningCheckInPostBody(
 
   return {
     formType: "returning",
+    ...(validLocation ? { location: validLocation } : {}),
     name: form.name,
     birthDate: form.birthDate,
     reasonForVisit: form.reasonForVisit,

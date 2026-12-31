@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback } from "react";
+import { Suspense, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/ui/external/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/external/card";
 import { Input } from "@/ui/external/input";
@@ -16,7 +17,11 @@ import {
   SelectValue,
 } from "@/ui/external/select";
 import { Checkbox } from "@/ui/external/checkbox";
-import { CheckInFormInputs, toNewCheckInPostBody } from "@/lib/types/check-in";
+import {
+  CheckInFormInputs,
+  parseCheckInLocation,
+  toNewCheckInPostBody,
+} from "@/lib/types/check-in";
 import {
   CHECK_IN_FILE_INPUT_CLASS,
   PHARMACY_OPTIONS,
@@ -43,7 +48,9 @@ const INITIAL_FORM: CheckInFormInputs = {
   insuranceImageBack: false,
 };
 
-export default function CheckInFormPage() {
+function CheckInFormPageContent() {
+  const searchParams = useSearchParams();
+  const location = parseCheckInLocation(searchParams.get("location"));
   const validate = useCallback(
     (
       formInputs: CheckInFormInputs,
@@ -93,7 +100,7 @@ export default function CheckInFormPage() {
       if (copy.preferredPharmacy === "others") {
         copy.preferredPharmacy = tempPreferredPharmacy;
       }
-      return toNewCheckInPostBody(copy);
+      return toNewCheckInPostBody(copy, location);
     },
   });
 
@@ -104,7 +111,11 @@ export default function CheckInFormPage() {
           Patient Check-In Form
         </CardTitle>
         <Link
-          href="/check-in/returning"
+          href={
+            location
+              ? `/check-in/returning?location=${location}`
+              : "/check-in/returning"
+          }
           className="text-blue-600 border-blue-600 hover:underline px-4 py-2 rounded-md"
         >
           Returning Patient?
@@ -405,5 +416,13 @@ export default function CheckInFormPage() {
         </form>
       </CardContent>
     </Card>
+  );
+}
+
+export default function CheckInFormPage() {
+  return (
+    <Suspense>
+      <CheckInFormPageContent />
+    </Suspense>
   );
 }
