@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { clinicLocations } from "@/lib/content/clinic-locations";
+import MobileCallBar from "@/ui/mobile-callbar";
 import {
   fetchLocations,
   footerHoursSummary,
@@ -212,10 +213,7 @@ export default async function Footer() {
           </p>
         </div>
       </div>
-      <div className="hm-callbar">
-        <Link href="/make-appointment" className="hm-callbar-book">Walk-in or Book Online</Link>
-        <Link href="/locations" className="hm-callbar-locations">Locations</Link>
-      </div>
+      <MobileCallBar />
     </footer>
   );
 }
