@@ -30,7 +30,7 @@ const META: Record<string, { tag: string; note: string; rating: string }> = {
   },
   "north-campus": {
     tag: "Plymouth Rd · U-M North Campus · On-Site X-Ray",
-    note: "Walk-in urgent care Mon, Tue, Wed & Fri 9am–6pm. Thu & Sat are immigration exams by appointment. On-site X-ray available.",
+    note: "Walk-in urgent care Mon, Wed & Fri 9am–6pm, Tue & Thu 3–7pm. Thu & Sat immigration exams by appointment. On-site X-ray available.",
     rating: "4.7 · 246 Google reviews",
   },
   meijer: {
