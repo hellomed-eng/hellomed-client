@@ -283,7 +283,7 @@ export const clinicLocations: ClinicLocation[] = [
       {
         question: "When can I walk in to HELLOMED North Campus?",
         answer:
-          "Walk-in urgent care is available Monday, Wednesday and Friday, 9am–6pm, and Tuesday and Thursday, 3–7pm. Immigration medical exams are by appointment on Thursday and Saturday, and the clinic is closed on Sundays. See the hours above for the current schedule.",
+          "Walk-in urgent care is available Monday, Wednesday and Friday, 9am–6pm, and Tuesday and Thursday, 3–7pm. Immigration medical exams are by appointment any open day, including Tuesday, Thursday and Saturday, and the clinic is closed on Sundays. See the hours above for the current schedule.",
       },
       {
         question: "Does HELLOMED North Campus offer X-ray and EKG?",
@@ -298,7 +298,7 @@ export const clinicLocations: ClinicLocation[] = [
       {
         question: "How much is an immigration medical exam (Form I-693)?",
         answer:
-          "The exam is $359, or $259 with insurance. Immigration medical exams at North Campus are by appointment on Thursday and Saturday only.",
+          "The exam is $359, or $259 with insurance. Immigration medical exams at North Campus and HELLOMED in Meijer are by appointment any open day, including Tuesday, Thursday and Saturday at North and Saturday at Meijer.",
       },
       {
         question: "What insurance does HELLOMED accept, and what if I am uninsured?",
@@ -433,12 +433,17 @@ export const clinicLocations: ClinicLocation[] = [
         answer:
           "We accept many plans, including Blue Cross Blue Shield, Blue Care Network, Aetna, Cigna, United Healthcare, Medicare and Michigan Medicaid. Coverage varies by plan, so please verify your benefits. Sick visits start at $99 for self-pay patients.",
       },
+      {
+        question: "Does HELLOMED in Meijer offer immigration medical exams (Form I-693)?",
+        answer:
+          "Yes. Immigration medical exams (Form I-693) are by appointment any open day at the Meijer location (Mon/Wed/Fri 10am–6:30pm, Tue/Thu 10am–2pm, Sat 10am–4pm, closed Sundays). The exam is $359, or $259 with insurance. Call (734) 255-3185 to schedule. North Campus also offers immigration exams by appointment any open day, including Tuesday, Thursday and Saturday.",
+      },
     ],
     languages: ["English", "Korean"],
     parking: "Free parking in the Meijer lot",
     metaTitle: "Urgent Care Inside Meijer Ann Arbor-Saline Rd | X-Ray On Site | HELLOMED",
     metaDescription:
-      "Walk-in urgent care inside Meijer at 3145 Ann Arbor-Saline Rd, next to the pharmacy. On-site X-ray, IV therapy and rapid tests, care for adults and kids. Sick visits from $99. No appointment needed.",
+      "Walk-in urgent care inside Meijer at 3145 Ann Arbor-Saline Rd, next to the pharmacy. On-site X-ray, IV therapy, rapid tests and immigration medical exams (I-693) by appointment any open day, including Saturday. Sick visits from $99.",
     keywords: [
       "urgent care inside Meijer Ann Arbor",
       "urgent care Ann Arbor-Saline Rd",

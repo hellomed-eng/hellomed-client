@@ -30,12 +30,12 @@ const META: Record<string, { tag: string; note: string; rating: string }> = {
   },
   "north-campus": {
     tag: "Plymouth Rd · U-M North Campus · On-Site X-Ray",
-    note: "Walk-in urgent care Mon, Wed & Fri 9am–6pm, Tue & Thu 3–7pm. Thu & Sat immigration exams by appointment. On-site X-ray available.",
+    note: "Walk-in urgent care Mon, Wed & Fri 9am–6pm, Tue & Thu 3–7pm. Immigration exams (I-693) by appointment any open day, including Tue, Thu & Sat. On-site X-ray available.",
     rating: "4.7 · 246 Google reviews",
   },
   meijer: {
     tag: "Ann Arbor–Saline Rd · Inside Meijer · Open Saturdays",
-    note: "On-site X-ray available. Pharmacy steps away, inside the same store.",
+    note: "On-site X-ray available. Immigration exams (I-693) by appointment any open day, including Saturday. Pharmacy steps away, inside the same store.",
     rating: "4.9 · 29 Google reviews",
   },
 };

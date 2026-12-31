@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "Which urgent care is open Sunday in Ann Arbor?", a: "HELLOMED Urgent Care-Central Campus at 625 E Liberty St is open Sundays 11:00 am-4:00 pm for walk-in urgent care." },
-  { q: "Which HELLOMED location is open Saturday?", a: "HELLOMED Urgent Care in Meijer at 3145 Ann Arbor-Saline Rd is open Saturdays 10:00 am-4:00 pm. North Campus Saturdays are immigration medical exams by appointment only." },
+  { q: "Which HELLOMED location is open Saturday?", a: "HELLOMED Urgent Care in Meijer at 3145 Ann Arbor-Saline Rd is open Saturdays 10:00 am-4:00 pm. North Campus and the Meijer location both offer immigration medical exams by appointment any open day, including Saturdays." },
   { q: "Do I need an appointment on weekends?", a: "No. Walk in during weekend hours, or book online to reserve a time." },
 ];
 
