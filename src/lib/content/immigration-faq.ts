@@ -31,7 +31,7 @@ export const immigrationFaq = [
   {
     question: "Where are immigration medical exams done?",
     answer:
-      "Exams are performed by our USCIS-designated civil surgeon at HELLOMED Urgent Care-North Campus (2731 Plymouth Rd, Ann Arbor, MI 48105; immigration exams by appointment on Thursday and Saturday only — call (734) 619-0777) and at HELLOMED Urgent Care in Meijer (3145 Ann Arbor-Saline Rd, Ann Arbor, MI 48103 — call (734) 255-3185).",
+      "Exams are performed by our USCIS-designated civil surgeon at HELLOMED Urgent Care-North Campus (2731 Plymouth Rd, Ann Arbor, MI 48105; immigration exams by appointment any open day, including Tuesday, Thursday and Saturday — call (734) 619-0777) and at HELLOMED Urgent Care in Meijer (3145 Ann Arbor-Saline Rd, Ann Arbor, MI 48103; immigration exams by appointment any open day, including Saturday — Mon/Wed/Fri 10am–6:30pm, Tue/Thu 10am–2pm, Sat 10am–4pm, closed Sundays — call (734) 255-3185).",
   },
   {
     question: "Are vaccinations included in the price?",
