@@ -18,7 +18,7 @@ export default function AcuteConditionsLayout({
           <p className="mt-3 leading-relaxed text-slate-700">
             Walk in at HELLOMED Urgent Care-Central Campus (625 E Liberty St,
             open Sundays 11am–4pm), HELLOMED Urgent Care-North Campus (2731
-            Plymouth Rd, walk-in Mon/Wed/Fri), or HELLOMED Urgent Care in
+            Plymouth Rd, walk-in Mon/Tue/Wed/Fri 9am–6pm), or HELLOMED Urgent Care in
             Meijer (3145 Ann Arbor-Saline Rd, open Saturdays 10am–4pm). Sick
             visits start at $99 for self-pay patients; most major insurance
             is accepted. On-site X-ray is available at North Campus and
